@@ -1,7 +1,7 @@
 # Changelog
 
-Skyprism is in the plan phase. No game build exists yet, so there is nothing to play and nothing
-to install.
+Skyprism is in Sprint 1. A build runs on `127.0.0.1`. There is no public URL yet (D-30), so there
+is nothing to install.
 
 ## Unreleased
 

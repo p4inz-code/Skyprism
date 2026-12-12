@@ -37,7 +37,7 @@ and a tutorial are there to keep that question interesting. Nothing else ships i
 | Difficulty | three tiers, gates at 150 m, 350 m and 600 m |
 | Score | distance ×6, plus 15 per segment weight, 25 per shard, clean bonus, revive cost |
 | Course | 9 segments in 4 families, seeded, with 15 fairness rules |
-| Controls | A and D or arrows, Space to jump, Shift to slide. Touch and gamepad in the sprint |
+| Controls | A and D or arrows, Space to jump, Ctrl, S or Shift to slide. Touch and gamepad in the sprint |
 
 The maths, the movement values and the fairness rules are in `docs/GAMEPLAY.md` and
 `docs/GENERATION.md`. The worked score example is 500 m with 12 segments, which is 3 920 points.
@@ -77,7 +77,7 @@ The sprint ships no server, so there is no `npm run dev:server` until Sprint 2.
 
 ## Known limitations
 
-No build, so no bug list yet. The honest list of what is unbuilt or unmeasured is in
+The honest list of what is unbuilt or unmeasured is in
 [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md). It says which numbers are calculated and not felt, and
 which parts of the plan no person has tried.
 
