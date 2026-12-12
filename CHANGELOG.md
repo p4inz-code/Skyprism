@@ -14,6 +14,9 @@ to install.
 - Title: **Skyprism** (`docs/DECISIONS.md` D-15). The registry check is still due.
 - Repository files: rules, support, privacy, security policy, issue templates and editor config.
 - Licence: GPL-3.0 with additional terms (`LICENSE`, `ADDITIONAL_TERMS.md`).
+- Repository layout matched to `kanvaz`, `kinoz` and `beamdrop`: code of conduct, third-party
+  notices, known issues, skill list, funding file, README in the same house layout.
+- `docs/REPO_STANDARD.md` records what the three repos share and what waits for the first build.
 
 ### Notes
 

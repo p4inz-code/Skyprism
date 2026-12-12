@@ -27,9 +27,14 @@ The repository is public at <https://github.com/p4inz-code/Skyprism> and holds d
 | `docs/ROADMAP.md` | Complete (one 10-day sprint, 12 acceptance tests) |
 | `docs/DECISIONS.md` | Complete (D-01 to D-29) |
 | `docs/DESIGN_RULES.md` | Complete (the game's own visual language) |
+| `docs/REPO_STANDARD.md` | Complete (how the repo matches kanvaz, kinoz and beamdrop) |
+| `docs/KNOWN_ISSUES.md` | Complete (what is unbuilt or unmeasured) |
+| `docs/SKILLS_TOP5.md` | Complete (the working skill list) |
 | `docs/STATUS.md` | This file |
 | `P4INZ_RULES.md` | Master copy from `p4inz-code/kanvaz`, unedited |
 | `LICENSE`, `ADDITIONAL_TERMS.md` | Complete (GPL-3.0 plus credit, change-mark and name terms) |
+| `CODE_OF_CONDUCT.md`, `THIRD_PARTY_NOTICES.md` | Complete |
+| `assets/readme/divider.svg` | The only artwork, reused from `kanvaz` |
 | `README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SUPPORT.md`, `PRIVACY.md`, `SECURITY.md` | Complete |
 
 ## The sprint
