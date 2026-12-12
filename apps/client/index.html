@@ -3,21 +3,98 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0d1117" />
+    <meta name="theme-color" content="#060a12" />
     <title>Skyprism</title>
-    <meta name="description" content="Endless 3D obstacle survival for the browser. Run, jump and slide across floating ruins." />
+    <meta name="description" content="Endless 3D obstacle survival for the browser. Run, jump, slide and dash across floating ruins." />
+    <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
     <canvas id="scene" aria-hidden="true"></canvas>
 
+    <div id="vignette" aria-hidden="true"></div>
+
+    <header id="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="name">SKYPRISM</span>
+      <span class="studio">P4inz Interactive Labs</span>
+    </header>
+
+    <div id="hud">
+      <div id="distance-row"><span id="distance">0</span><span class="unit">m</span></div>
+      <div id="best-row">BEST <span id="best">0</span> m</div>
+      <div id="dash"><span id="dash-fill"></span><span class="dash-label">DASH</span></div>
+    </div>
+
+    <button id="pause-btn" type="button" aria-label="Pause">II</button>
+
     <p id="fallback" hidden>
       This game needs WebGL2. Try a current version of Chrome, Firefox, Safari or Edge.
     </p>
 
-    <p id="notice" hidden></p>
+    <div id="overlay">
+      <div class="panel" data-panel="title">
+        <p class="eyebrow">P4inz Interactive Labs</p>
+        <h1>SKYPRISM</h1>
+        <p class="copy">Run the ruins. Do not fall.</p>
+        <div class="controls">
+          <span><kbd>A</kbd><kbd>D</kbd> move</span>
+          <span><kbd>Space</kbd> jump</span>
+          <span><kbd>Ctrl</kbd> or <kbd>S</kbd> slide</span>
+          <span><kbd>Shift</kbd> dash</span>
+          <span><kbd>Esc</kbd> pause</span>
+        </div>
+        <div class="buttons">
+          <button data-action="start" class="primary" type="button">Run</button>
+          <button data-action="settings" type="button">Settings</button>
+        </div>
+        <p class="hint">Slide then jump for a long jump. Space starts.</p>
+      </div>
 
-    <p id="build-tag">0.1.0 · day 2 · A/D move · Space jump · Ctrl slide · R restart</p>
+      <div class="panel" data-panel="paused" hidden>
+        <p class="eyebrow">Paused</p>
+        <h2>Take a breath.</h2>
+        <div class="buttons">
+          <button data-action="resume" class="primary" type="button">Resume</button>
+          <button data-action="restart" type="button">Restart</button>
+          <button data-action="settings" type="button">Settings</button>
+          <button data-action="quit" type="button">Quit to title</button>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="settings" hidden>
+        <p class="eyebrow">Settings</p>
+        <h2>Settings</h2>
+        <label class="row"><span>Reduced motion</span><input type="checkbox" id="set-motion" /></label>
+        <label class="row"><span>Show frame stats</span><input type="checkbox" id="set-stats" /></label>
+        <div class="buttons">
+          <button data-action="reset-best" type="button">Reset best</button>
+          <button data-action="back" class="primary" type="button">Back</button>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="quit" hidden>
+        <p class="eyebrow">Quit</p>
+        <h2>Quit to title?</h2>
+        <p class="copy">The current run will be lost.</p>
+        <div class="buttons">
+          <button data-action="confirm-quit" class="primary" type="button">Quit</button>
+          <button data-action="back" type="button">Keep playing</button>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="dead" hidden>
+        <p class="eyebrow">Run over</p>
+        <h2 id="dead-distance">0 m</h2>
+        <p class="copy" id="dead-copy">Best 0 m</p>
+        <div class="buttons">
+          <button data-action="start" class="primary" type="button">Run again</button>
+          <button data-action="title" type="button">Title</button>
+        </div>
+      </div>
+    </div>
+
+    <p id="build-tag">0.1.0 · day 3</p>
 
     <pre id="stats" hidden></pre>
 

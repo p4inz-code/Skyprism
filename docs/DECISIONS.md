@@ -41,6 +41,11 @@ Date of all rows below: 12 December 2026, unless stated.
 | D-29 | Revive returns to the last checkpoint passed | accepted |
 | D-30 | No public URL until the local build is proved stable | accepted |
 | D-31 | Day 2 collision: flat box tops in the sim, Rapier still due | accepted |
+| D-32 | Jump is fixed height, no jump cut | accepted |
+| D-33 | Dash: 18 m/s for 0.18 s, 1.2 s cooldown, air allowed | accepted |
+| D-34 | Long jump: jump from a slide, 1.15x for the air time | accepted |
+| D-35 | Endless course: seeded segments, gaps 2.0–5.6 m, streamed | accepted |
+| D-36 | Screens as DOM panels; itch.io build with relative paths | accepted |
 
 ## 2. Details
 
@@ -262,7 +267,7 @@ break" in the tester guide, and it is never called stable.
 ### D-31 Day 2 collision: flat box tops in the sim, Rapier still due
 
 `GAMEPLAY.md` §2, `packages/sim/src/move.ts`. D-02 picks Rapier for the character controller. Day 2
-needs run, strafe, jump, coyote, buffer, jump cut, slide and the kill plane, and none of them needs a
+needs run, strafe, jump, coyote, buffer, slide and the kill plane, and none of them needs a
 physics world: the course is flat boxes.
 
 The body tests a 0.35 m radius circle against box tops inside the sim. The same code runs in the
@@ -275,6 +280,59 @@ ceiling. The day 2 course has none of these. Rapier arrives when a segment needs
 
 Reverse this if a segment needs slope walking or push-out. Then D-02 applies and this box layer
 stays as the test collision only.
+
+### D-32 Jump is fixed height, no jump cut
+
+`GAMEPLAY.md` §3.2, `packages/sim/src/move.ts`. The owner played day 2 and reported that the body
+did not land on the next platform. The cause was the jump cut: a normal press released before the
+apex halved the rise, so the reach fell under the 3 m and 4 m gaps.
+
+The jump now always uses 8.0 m/s up and 24 m/s² down. A tap and a hold give the same 1.33 m peak
+and 5.00 m reach.
+
+Cost: no short hop and no variable height. The jump is less expressive, but every gap in the
+course is cleared by the same press. Reverse this if a later mechanic needs a short hop; then add
+it as a separate verb, not as a hidden timing rule.
+
+### D-33 Dash: 18 m/s for 0.18 s, 1.2 s cooldown, air allowed
+
+`GAMEPLAY.md` §3.4, `packages/sim/src/move.ts`. The owner asked for a dash. It gives a recovery
+move and a second way to cross a long gap. 18 m/s for 0.18 s adds 3.3 m; a 1.2 s cooldown stops it
+from replacing the run. It works in the air, so a dash and a jump can be combined.
+
+Cost: a second speed source and a HUD meter. The dash can cross a 5.6 m gap without a long jump,
+so the long jump is not the only answer. Reverse this if the dash makes the gaps trivial in the
+feel test.
+
+### D-34 Long jump: jump from a slide, 1.15x for the air time
+
+`GAMEPLAY.md` §3.2, `packages/sim/src/move.ts`. A jump during a slide keeps the slide's 1.15x
+speed for the air time, so the reach is 5.75 m. This makes the slide a setup, not only a way under
+a bar, and it is the clean way to cross a 5.2–5.6 m gap.
+
+Cost: the slide no longer blocks the jump, so a player can cancel a slide early. The combo is not
+obvious; the title screen and the tutorial must teach it. Reverse this if the long jump makes the
+normal jump pointless; then lower the factor.
+
+### D-35 Endless course: seeded segments, gaps 2.0–5.6 m, streamed
+
+`GAMEPLAY.md` §3.5, `packages/sim/src/generator.ts`. The course is endless: a seeded generator
+makes segments with gaps of 2.0–5.6 m, and gaps over 5.0 m appear only after segment 8. The client
+keeps 110 m of course ahead and drops segments 30 m behind.
+
+Cost: no hand-authored pacing and no obstacle variety yet; the visuals repeat every few segments.
+The seed is fixed per run, so a run can be repeated. Reverse this if a hand-built course is needed
+for the tutorial or a daily challenge.
+
+### D-36 Screens as DOM panels; itch.io build with relative paths
+
+`README.md`, `apps/client/index.html`, `apps/client/vite.config.ts`. The title, pause, settings,
+quit and results screens are DOM panels over the canvas. Settings (reduced motion, frame stats) and
+the best distance persist in `localStorage`. The build uses a relative base and a web manifest, so
+the same `dist` folder runs from any static host, including an itch.io zip.
+
+Cost: the panels are DOM, not in-engine, so the overlay must stay above the canvas (it does). No
+touch or gamepad input yet. Reverse this if the UI needs to animate with the 3D scene.
 
 ## 3. How to add a decision
 

@@ -2,7 +2,7 @@
 
 Last update: 12 December 2026.
 
-**State: Sprint 1, day 2 done. Movement runs on a local test course. No generator, score or HUD yet.**
+**State: Sprint 1, day 3 done. An endless course, dash, long jump and all five screens run locally. No score or obstacles yet.**
 The repository is public at <https://github.com/p4inz-code/Skyprism>. No public game URL exists, by
 D-30.
 
@@ -11,7 +11,8 @@ D-30.
 | Day | Done | Check |
 |---|---|---|
 | 1 | npm workspace (`apps/client`, `packages/sim`), Vite + TS, Three.js scene, fixed 60 Hz step, design preview in `demo/` | `typecheck`, 7 tests and `build` pass. Preview waits for owner approval |
-| 2 | Movement in `packages/sim`: run, strafe, jump, coyote, buffer, jump cut, slide, kill plane, box collision (D-31). Day 2 test course in `packages/sim/src/course.ts`. Keyboard input and third-person camera in the client | `typecheck`, 17 tests and `build` pass. Jump reach 5.00 m ± 0.05 m in tests. Four gaps (2.0, 3.0, 4.0, 4.5 m) crossed with real key presses in Chrome at 60 steps/s |
+| 2 | Movement in `packages/sim`: run, strafe, fixed-height jump, coyote, buffer, slide, kill plane, box collision (D-31). Day 2 test course in `packages/sim/src/course.ts`. Keyboard input, third-person camera, start and retry screens, distance and best HUD | `typecheck`, 19 tests and `build` pass. Jump reach 5.00 m ± 0.05 m in tests. All five gaps crossed in Chrome at 60 steps/s by a bot that jumped at each live platform edge (100 m, 5 jumps, no death). Slide, kill plane, retry and R checked live. Slide pose confirmed |
+| 3 | Dash and long jump in the sim (D-33, D-34). Seeded endless generator with streaming (D-35). Title, pause, settings, quit and results panels, dash meter, best distance, reduced motion and frame stats (D-36). Web manifest and relative build for itch.io. Promo GIF | `typecheck`, 22 tests and `build` pass. A live bot crossed 150 m through 11 streamed segments with a dash and a jump at each edge. Dash, slide, long jump, pause, settings, quit and results checked in Chrome. No phone, Firefox or Safari |
 
 ## Documents
 
@@ -33,7 +34,7 @@ D-30.
 | `docs/ANALYTICS.md` | Complete (event list, metrics, privacy) |
 | `docs/NAMING.md` | Complete (shortlist, checks, next steps) |
 | `docs/ROADMAP.md` | Complete (one 10-day sprint, 12 acceptance tests) |
-| `docs/DECISIONS.md` | Complete (D-01 to D-31) |
+| `docs/DECISIONS.md` | Complete (D-01 to D-36) |
 | `docs/DESIGN_RULES.md` | Complete (the game's own visual language) |
 | `docs/REPO_STANDARD.md` | Complete (how the repo matches kanvaz, kinoz and beamdrop) |
 | `docs/KNOWN_ISSUES.md` | Complete (what is unbuilt or unmeasured) |
@@ -51,7 +52,7 @@ D-30.
 test build:
 
 - solo endless run, one mode;
-- 9 segments, 4 families, 3 tiers;
+- endless seeded course; 9 segment types and 4 families are the content target;
 - seeded generator with fairness rules and a 1,000-seed bot check;
 - score, HUD, results, local best, Play again;
 - first-run tutorial, touch and keyboard controls;
@@ -72,7 +73,9 @@ Use these, do not re-invent them:
 - Run length: 45 s to 3 min. Session: 15–25 min. Tier gates at 150 m, 350 m, 600 m.
 - Movement: speed 7.5 m/s, jump 8.0 m/s up, gravity 24 m/s², air time 0.667 s, reach 5.00 m,
   coyote 0.10 s, jump buffer 0.12 s, slide 0.55 s at 0.9 m height.
-- Tiers: 1 (gap 2.0–3.0 m), 2 (2.5–3.8 m), 3 (3.0–4.5 m). Max design gap 4.5 m.
+- Dash: 18 m/s for 0.18 s, 1.2 s cooldown, air allowed. Long jump: jump from a slide, 5.75 m.
+- Tiers: 1 (gap 2.0–3.0 m), 2 (2.5–3.8 m), 3 (3.0–4.5 m). Max design gap 4.5 m for hand-built
+  segments; the endless generator caps at 5.6 m.
 - Content: 9 segments / 4 families in the sprint, 18 at the public build, 30 after launch.
 - Multiplayer (later): 8 players, shared seed, isolated bodies, 10 Hz state, Colyseus.
 - Input log: 3 bytes per frame at 60 Hz, about 32 KB per 3 min run, 64 KB cap.
@@ -99,13 +102,13 @@ Nothing blocks the test build. These block only the public repo or the public la
 
 ## Next step
 
-1. Day 2 is done and runs on `127.0.0.1`. No public URL, by D-30.
-2. Day 3: segment geometry builders, pooling, three segments and the streaming window.
-3. Day 2 also opens the feel gate: three people test the jump before content work starts
-   (`ROADMAP.md` §6). That test has not run yet.
+1. Day 3 is done and runs on `127.0.0.1`. No public URL, by D-30.
+2. Day 4: obstacles, shards, score and the results breakdown, then the tutorial.
+3. The feel gate is still open: three people test the jump, dash and long jump before content
+   work goes further (`ROADMAP.md` §6). That test has not run yet.
 
-The GDD rule still holds until approval: write no game code during the plan phase. The plan
-phase ends when the owner approves this sprint.
+The owner approved the sprint, so the plan phase is over. The day log above is the source of
+truth for what runs.
 
 ## Reading older documents
 

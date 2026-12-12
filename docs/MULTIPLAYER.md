@@ -80,7 +80,7 @@ the seed and the log, not from wall-clock time.
 header (16 B)   magic "PVL1" | version u8 | mode u8 | flags u8 | reserved u8
                 seed u32 | contentVersion u32 | startOffsetMs u16
 frames          N × 3 B at 60 Hz
-                buttons u8 (bit0 left, bit1 right, bit2 jump, bit3 slide, bit4 jump-cut)
+                buttons u8 (bit0 left, bit1 right, bit2 jump, bit3 slide, bit4 reserved)
                 axisX   i8 (-127..127)
                 cameraYawDelta i8 (-127..127, 1.4° per unit, clamped)
 tail (12 B)     claimedDistanceM u32 | claimedScore u32 | crc32 u32

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 56" width="248" height="56" role="img" aria-label="Read the sprint plan">
+  <rect x="1" y="1" width="246" height="54" rx="27" fill="#0b1420" stroke="#96b9d2" stroke-opacity=".34"/>
+  <g transform="translate(74 28)" fill="none" stroke="#62d6c4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-9 6 L-2 -4 L6 2 L10 -6"/>
+    <circle cx="-9" cy="6" r="2" fill="#62d6c4" stroke="none"/>
+    <circle cx="10" cy="-6" r="2" fill="#62d6c4" stroke="none"/>
+  </g>
+  <text x="96" y="34" font-family="system-ui, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#e8edf3" letter-spacing=".3">Sprint plan</text>
+</svg>

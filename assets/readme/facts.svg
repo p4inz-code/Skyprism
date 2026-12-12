@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 44" width="640" height="44" role="img" aria-label="Free. Open source. Browser. No install.">
+  <rect x=".5" y=".5" width="639" height="43" rx="12" fill="#0b1420" stroke="#96b9d2" stroke-opacity=".22"/>
+  <g stroke="#96b9d2" stroke-opacity=".16">
+    <path d="M160 .5 V43.5"/><path d="M320 .5 V43.5"/><path d="M480 .5 V43.5"/>
+  </g>
+  <g fill="#62d6c4">
+    <path d="M80 8 l3 3 -3 3 -3 -3 Z"/>
+    <path d="M240 8 l3 3 -3 3 -3 -3 Z"/>
+    <path d="M400 8 l3 3 -3 3 -3 -3 Z"/>
+    <path d="M560 8 l3 3 -3 3 -3 -3 Z"/>
+  </g>
+  <g font-family="system-ui, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#93a3b5" letter-spacing=".12em" text-anchor="middle">
+    <text x="80" y="28">FREE</text>
+    <text x="240" y="28">OPEN SOURCE</text>
+    <text x="400" y="28">BROWSER</text>
+    <text x="560" y="28">NO INSTALL</text>
+  </g>
+</svg>

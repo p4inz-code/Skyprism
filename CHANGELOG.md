@@ -18,19 +18,64 @@ is nothing to install.
   notices, known issues, skill list, funding file, README in the same house layout.
 - `docs/REPO_STANDARD.md` records what the three repos share and what waits for the first build.
 
+## Sprint 1, day 3
+
+### Added
+
+- Dash in `packages/sim/src/move.ts`: 18 m/s for 0.18 s, 1.2 s cooldown, allowed on the ground
+  and in the air (D-33).
+- Long jump: a jump during a slide keeps the 1.15x speed for the air time, for a 5.75 m reach
+  (D-34).
+- `packages/sim/src/generator.ts`: `EndlessCourse`, a seeded generator with gaps of 2.0–5.6 m.
+  Gaps over 5.0 m appear only after segment 8 (D-35).
+- Client: streaming course, dash meter, best distance, title, pause, settings, quit and results
+  panels, reduced motion, frame stats and reset best (D-36).
+- Web app manifest and a relative Vite base, so `apps/client/dist` runs from any static host,
+  including an itch.io zip.
+- `assets/promo/skyprism.gif`: a 960×750, 9.5 s capture of the title and a run.
+
+### Changed
+
+- The client plays the endless course instead of the fixed day 2 course.
+- The debug hook is always available; the frame stats stay behind `?debug` or the setting.
+
+### Fixed
+
+- The pause menu did not show: the panel was named `pause` and the screen is `paused`.
+- A literal type error in `move.ts`: `forward` was inferred as `7.5` and could not take `18`.
+
+### Verified
+
+- `npm run typecheck`, `npm test` (22 tests) and `npm run build` pass locally.
+- In Chrome: a bot crossed 150 m through 11 streamed segments with a dash and a jump at each edge.
+- Dash: 0.13 s left and 1.15 s cooldown after the press. Slide: 0.45 s left after 0.1 s. Long
+  jump: boost 0.58 and airborne after a slide and a jump.
+- Pause, settings, quit and results panels opened and closed; reduced motion toggled and saved.
+- The promo GIF is a real capture. It has no audio.
+
 ## Sprint 1, day 2
 
 ### Added
 
-- Movement in `packages/sim/src/move.ts`: forward run, strafe, jump with coyote time and buffer,
-  jump cut, slide with recovery, step-up and the kill plane.
+- Movement in `packages/sim/src/move.ts`: forward run, strafe, fixed-height jump with coyote time
+  and buffer, slide with recovery, step-up and the kill plane.
 - Flat box collision for the body, with a 0.35 m radius and 0.25 m step height. Rapier stays due
   (D-31).
 - `packages/sim/src/course.ts`: the day 2 test course, with gaps of 2.0, 3.0, 4.0 and 4.5 m.
-- 10 movement tests, 17 in total. The reach is 5.00 m ± 0.05 m, coyote 0.10 s, buffer 0.12 s,
+- 12 movement tests, 19 in total. The reach is 5.00 m ± 0.05 m, coyote 0.10 s, buffer 0.12 s,
   slide 0.55 s and recovery 0.15 s.
 - Client: keyboard input (A/D, arrows, Space, Ctrl/S, R), third-person follow camera, slide pose,
-  fall notice and automatic restart. Brightness raised so the platform tops read against the fog.
+  fall screen and retry. Brightness raised so the platform tops read against the fog.
+- Client visual pass: gradient sky with stars, moon and a distant prism, glowing course rims and
+  lane marks, a gate at the first gap, lamp posts, shadows, dust, a jetpack on the figure and the
+  camera moved over the right shoulder. Gameplay is unchanged.
+
+### Changed
+
+- Jump is fixed height. The cut made a normal press fall short of the 3 m and 4 m gaps (D-32).
+- Client rebuilt for the owner's play test: start and retry screens, distance and best HUD, a
+  humanoid runner, floating rock bases and islands, a cloud sea and a warm walkway. The walkway
+  top no longer shares a plane with the slab, which removes the flicker.
 
 ### Fixed
 
@@ -40,10 +85,12 @@ is nothing to install.
 
 ### Verified
 
-- `npm run typecheck`, `npm test` (17 tests) and `npm run build` pass locally.
-- In Chrome at 1280×800: 60 steps/s, a held jump crossed each of the four gaps and landed on the
-  next platform, strafe moved the body, and the slide state started and ended on time.
-- The slide pose was not seen in a screenshot; the browser paused the page while the check ran.
+- `npm run typecheck`, `npm test` (19 tests) and `npm run build` pass locally.
+- In Chrome at 1280×800: 60 steps/s. A bot that pressed jump at each of the five live platform
+  edges crossed the whole day 2 course to 100 m with 5 jumps and no death.
+- Strafe moved the body, the slide state started and ended on time, a tap jump peaked at 0.59 m
+  against 1.33 m held, the kill plane showed the fall notice, and the restart and R both worked.
+- The slide pose is confirmed in a still frame; the browser paused the page during the check.
 
 ## Sprint 1, day 1
 

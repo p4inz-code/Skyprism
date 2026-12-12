@@ -1,0 +1,11 @@
+{
+  "name": "Skyprism",
+  "short_name": "Skyprism",
+  "description": "Endless 3D obstacle survival. Run, jump, slide and dash across floating ruins.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#060a12",
+  "theme_color": "#060a12"
+}

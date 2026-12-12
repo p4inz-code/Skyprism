@@ -24,3 +24,5 @@ export {
   courseSolids,
 } from './course.ts';
 export type { CoursePiece } from './course.ts';
+export { EndlessCourse, MAX_GAP, LONG_GAP_MIN, LONG_GAP_AFTER } from './generator.ts';
+export type { CourseSegment } from './generator.ts';

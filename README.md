@@ -1,30 +1,39 @@
 <h1 align="center">Skyprism</h1>
-<p align="center"><b>Run the ruins. Mind the gap.</b><br>A free, open-source, third-person endless survival game for the browser.</p>
+<p align="center"><b>Run the ruins. Do not fall.</b><br>A free, open-source, third-person endless survival game for the browser.</p>
 
-<p align="center"><sub>Sprint 1, day 2. You can run, jump and slide on a local test course. No public build yet.</sub></p>
+<p align="center"><sub>Sprint 1, day 3. Run, jump, slide, dash and long jump on an endless local course. No public build yet.</sub></p>
 
 <p align="center">
-  <a href="docs/ROADMAP.md"><b>The sprint plan</b></a> &nbsp;|&nbsp;
-  <a href="docs/STATUS.md"><b>Where it stands</b></a> &nbsp;|&nbsp;
-  <a href="docs/GDD.md"><b>Design</b></a> &nbsp;|&nbsp;
-  <a href="docs/KNOWN_ISSUES.md"><b>Known issues</b></a> &nbsp;|&nbsp;
-  <a href="https://discord.gg/8UKt8s5FbW"><b>Discord</b></a>
+  <a href="#run-it-locally"><img src="assets/readme/btn-run.svg" width="248" alt="Run Skyprism on your machine"></a>
+  <a href="docs/ROADMAP.md"><img src="assets/readme/btn-plan.svg" width="248" alt="Read the sprint plan"></a>
+  <a href="https://discord.gg/8UKt8s5FbW"><img src="assets/readme/btn-discord.svg" width="248" alt="Join the Discord"></a>
 </p>
+<p align="center"><img src="assets/readme/facts.svg" width="640" alt="Free. Open source. Browser. No install."></p>
+
+<p align="center"><img src="assets/promo/skyprism.gif" width="720" alt="Skyprism: the title screen, then a run across floating ruins"></p>
+<p align="center"><sub>The title screen and the first run. Real capture, no sound.</sub></p>
 
 <p align="center"><img src="assets/readme/divider.svg" width="70%" alt=""></p>
 
-**There is no public build yet.** Day 2 of the sprint gives movement on a four-gap test course,
-running on the owner's machine only. The public test build is the last day of the sprint, and it goes
-online only after the build passes locally (`docs/DECISIONS.md` D-30). Every claim on this page is
-either a plan or a number checked by hand, and it says so.
+**There is no public build yet.** Day 3 of the sprint gives an endless course, dash, long jump and
+all five screens. It runs on the owner's machine only. The public test build is the last day of the
+sprint. It goes online only after the build passes locally (`docs/DECISIONS.md` D-30). This page
+marks what runs today and what is still a plan.
 
 Skyprism is a third-person endless survival game that runs in a browser tab. A climber runs across
-floating ruins that never repeat. You jump the gaps, slide under swinging weights and pick up shards,
-and a run lasts 45 seconds to 3 minutes. There is no account, no download, no install and no
-paywall. It works with a keyboard, a gamepad or two thumbs.
+floating ruins. The course keeps going. You jump the gaps and slide under bars. Obstacles and shards
+come next. There is no account, no download, no install and no paywall. It works with a keyboard
+today. Touch and gamepad are planned.
 
-The whole product answers one question: does the jump feel right? A course generator, a score table
-and a tutorial are there to keep that question interesting. Nothing else ships in the first sprint.
+The first sprint answers one question: does the jump feel right? The course generator, the score
+table and the tutorial support that question. The rest of the sprint builds them.
+
+<p align="center">
+  <a href="docs/STATUS.md">Status</a> &nbsp;|&nbsp;
+  <a href="docs/GDD.md">Design</a> &nbsp;|&nbsp;
+  <a href="docs/KNOWN_ISSUES.md">Known issues</a> &nbsp;|&nbsp;
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
 
 ## What a run looks like
 
@@ -33,14 +42,18 @@ and a tutorial are there to keep that question interesting. Nothing else ships i
 | Run length | 45 s to 3 min, one solo mode |
 | View | third person, low poly, no post-processing |
 | Speed and jump | 7.5 m/s run, 8.0 m/s jump, 24 m/s² gravity, 5.00 m reach |
-| Gaps | 2.0 to 4.5 m. The 5.00 m reach is the ceiling, so every gap is crossable |
+| Dash | 18 m/s for 0.18 s, 1.2 s cooldown, works on the ground and in the air |
+| Long jump | jump during a slide: 5.75 m reach at 1.15x speed |
+| Gaps | 2.0 to 5.6 m. A long jump or a dash clears the widest gap |
 | Difficulty | three tiers, gates at 150 m, 350 m and 600 m |
 | Score | distance ×6, plus 15 per segment weight, 25 per shard, clean bonus, revive cost |
-| Course | 9 segments in 4 families, seeded, with 15 fairness rules |
-| Controls | A and D or arrows, Space to jump, Ctrl, S or Shift to slide. Touch and gamepad in the sprint |
+| Course | endless and seeded, streamed 110 m ahead, gaps 2.0 to 5.6 m |
+| Controls | A and D or arrows, Space to jump, Ctrl or S to slide, Shift or E to dash, Esc to pause |
 
-The maths, the movement values and the fairness rules are in `docs/GAMEPLAY.md` and
-`docs/GENERATION.md`. The worked score example is 500 m with 12 segments, which is 3 920 points.
+The movement values and the fairness rules are in `docs/GAMEPLAY.md` and `docs/GENERATION.md`. The
+worked score example is 500 m with 12 segments, which is 3 920 points.
+
+<p align="center"><img src="assets/readme/divider.svg" width="70%" alt=""></p>
 
 ## Where the project stands
 
@@ -48,14 +61,14 @@ The maths, the movement values and the fairness rules are in `docs/GAMEPLAY.md` 
 | --- | --- |
 | Plan | Done, and audited. 12 findings, all fixed |
 | Sprint | 10 working days, one developer, 12 acceptance tests |
-| Code | Day 2: fixed step, movement, keyboard input, third-person camera, test course. No generator, score or HUD |
-| Build | `npm run build` passes locally. No public URL yet (D-30) |
+| Code | Day 3: fixed step, movement, dash, long jump, endless generator, keyboard input, third-person camera, HUD and five screens. No score or obstacles yet |
+| Screens | Title, pause, settings, quit and results panels. Touch and gamepad not built |
+| Build | `npm run build` passes locally. `dist` is itch.io-ready. No public URL yet (D-30) |
 | Licence | GPL-3.0 with additional terms |
 | Name | Skyprism. The trademark check is still to do |
 
-The short list of what the sprint builds: the movement, 9 segments, the generator, the score, the
-HUD and results, a local best, Play again, a first-run tutorial, touch and keyboard and gamepad, four
-sounds, pause, a seed code and the deploy.
+The sprint plan also covers touch, gamepad, four sounds, a tutorial, a seed code and the deploy. The
+build has keyboard input and the five screens today.
 
 The short list of what it does not: server, leaderboard, replay check, levels, achievements, daily
 challenge, practice mode, revive, ads, analytics and 18 more segments. Each one has a sprint number
@@ -68,24 +81,54 @@ The scene runs on a local machine. Node 22.18 or newer.
 ```bash
 npm install
 npm run dev      # client on 127.0.0.1:5173, add ?debug for step and frame counts
-npm test         # step and movement checks, 17 tests
+npm test         # step, movement, dash, long jump and generator checks, 22 tests
 npm run build    # static build in apps/client/dist
 npm run demo     # design preview on 127.0.0.1:5174
 ```
 
 The sprint ships no server, so there is no `npm run dev:server` until Sprint 2.
 
+## Screens
+
+The game has five screens, all DOM panels over the canvas:
+
+| Screen | What it does |
+| --- | --- |
+| Title | Run, Settings, the controls and the best distance |
+| Pause | Resume, Restart, Settings, Quit to title |
+| Settings | Reduced motion, frame stats, reset best |
+| Quit | Confirm, or keep playing |
+| Results | Distance, best, Run again, Title |
+
+Esc opens the pause menu. Settings and the best distance stay in `localStorage`.
+
+## Play on itch.io
+
+The build is a static folder with relative paths, so it runs from an itch.io HTML5 upload.
+
+```bash
+npm run build
+# then zip the contents of apps/client/dist, not the folder itself
+```
+
+On itch.io, create a new project, set the kind to HTML, upload the zip, set the viewport to
+1280×720, enable fullscreen, and tick "This file will be played in the browser". The manifest and
+the relative base are already set.
+
+No upload has been made. The local build is the only build that exists (D-30).
+
 ## Known limitations
 
-The honest list of what is unbuilt or unmeasured is in
-[docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md). It says which numbers are calculated and not felt, and
-which parts of the plan no person has tried.
+The list of what is unbuilt or unmeasured is in [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md). It
+says which numbers are calculated and not felt, and which parts of the plan no person has tried.
 
 ## Private by design
 
 No accounts, no analytics, no cookies from us and no server in the test build. Your best score and
-your settings stay in your own browser, under one local key, and nothing is sent anywhere. When the
+your settings stay in your own browser, under two local keys. Nothing is sent anywhere. When the
 server and ads arrive in a later sprint, [PRIVACY.md](PRIVACY.md) is rewritten before they ship.
+
+<p align="center"><img src="assets/readme/divider.svg" width="70%" alt=""></p>
 
 ## Documentation
 

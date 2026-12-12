@@ -40,12 +40,14 @@ export type Solid = {
 export type MoveInput = {
   /** -1 left, 0 none, 1 right. Values in between are allowed. */
   strafe: number;
-  /** True while the jump key is down. Used for the jump cut. */
+  /** True while the jump key is down. Kept for the input log; the jump is fixed height. */
   jumpHeld: boolean;
   /** True on the step a jump key went down. Consumed by the buffer. */
   jumpQueued: boolean;
   /** True on the step a slide key went down. */
   slideQueued: boolean;
+  /** True on the step a dash key went down. */
+  dashQueued: boolean;
 };
 
 export type Player = {
@@ -65,8 +67,12 @@ export type Player = {
   slide: number;
   /** Time left before jump and slide are allowed again, seconds. */
   recovery: number;
-  /** True after the jump cut has been applied once this jump. */
-  cut: boolean;
+  /** Time left in the dash, seconds. 0 means not dashing. */
+  dash: number;
+  /** Time before the dash is ready again, seconds. */
+  dashCooldown: number;
+  /** Time left of the long-jump speed boost, seconds. */
+  boost: number;
   dead: boolean;
 };
 
@@ -74,6 +80,8 @@ export type MoveEvents = {
   jumped: boolean;
   landed: boolean;
   slid: boolean;
+  dashed: boolean;
+  longJumped: boolean;
   died: boolean;
 };
 
@@ -90,7 +98,9 @@ export function createPlayer(x = 0, z = 0): Player {
     buffer: 0,
     slide: 0,
     recovery: 0,
-    cut: false,
+    dash: 0,
+    dashCooldown: 0,
+    boost: 0,
     dead: false,
   };
 }
@@ -144,42 +154,54 @@ export function stepPlayer(
   input: MoveInput,
   solids: readonly Solid[],
 ): MoveEvents {
-  const events: MoveEvents = { jumped: false, landed: false, slid: false, died: false };
+  const events: MoveEvents = {
+    jumped: false,
+    landed: false,
+    slid: false,
+    dashed: false,
+    longJumped: false,
+    died: false,
+  };
   if (player.dead) return events;
 
-  // 1. The jump buffer. A press is held for 0.12 s, then dropped.
+  // 1. Timers that tick every step.
+  player.dashCooldown = Math.max(0, player.dashCooldown - STEP);
+  player.boost = Math.max(0, player.boost - STEP);
+  player.dash = Math.max(0, player.dash - STEP);
+
+  // 2. The jump buffer. A press is held for 0.12 s, then dropped.
   player.buffer = input.jumpQueued ? BALANCE.jumpBuffer : Math.max(0, player.buffer - STEP);
 
-  // 2. Slide start: grounded, not already sliding, not recovering.
+  // 3. Dash start. Ground or air, then a cooldown.
+  if (input.dashQueued && player.dashCooldown <= 0) {
+    player.dash = BALANCE.dashTime;
+    player.dashCooldown = BALANCE.dashCooldown;
+    events.dashed = true;
+  }
+
+  // 4. Slide start: grounded, not already sliding, not recovering.
   if (input.slideQueued && player.grounded && player.slide <= 0 && player.recovery <= 0) {
     player.slide = BALANCE.slideTime;
     events.slid = true;
   }
 
-  // 3. Jump. Allowed from the ground, or inside the coyote window.
-  if (
-    player.buffer > 0 &&
-    (player.grounded || player.coyote > 0) &&
-    player.slide <= 0 &&
-    player.recovery <= 0
-  ) {
+  // 5. Jump. Allowed from the ground, or inside the coyote window. A jump from a slide is a
+  // long jump: the slide ends and its speed carries through the air.
+  if (player.buffer > 0 && (player.grounded || player.coyote > 0) && player.recovery <= 0) {
+    if (player.slide > 0) {
+      player.slide = 0;
+      player.boost = (2 * BALANCE.jumpSpeed) / BALANCE.gravity;
+      events.longJumped = true;
+    }
     player.vy = BALANCE.jumpSpeed;
     player.grounded = false;
     player.coyote = 0;
     player.buffer = 0;
-    player.cut = false;
     events.jumped = true;
   }
 
-  // 4. Jump cut: halve the rise once, then use the heavier falling gravity.
-  let gravity: number = BALANCE.gravity;
-  if (player.vy > 0 && !input.jumpHeld) {
-    if (!player.cut) {
-      player.vy *= 0.5;
-      player.cut = true;
-    }
-    gravity = BALANCE.jumpCutGravity;
-  }
+  // 4. Gravity. The jump is fixed height, so a tap and a hold reach the same gap.
+  const gravity: number = BALANCE.gravity;
 
   // 5. Vertical move. This form is exact for constant gravity.
   const previousY = player.y;
@@ -187,7 +209,12 @@ export function stepPlayer(
   const nextY = previousY + player.vy * STEP + 0.5 * gravity * STEP * STEP;
 
   // 6. Horizontal move. Forward is fixed by the course; strafe is the input.
-  const forward = BALANCE.runSpeed * (player.slide > 0 ? SLIDE_SPEED_FACTOR : 1);
+  let forward: number = BALANCE.runSpeed;
+  if (player.dash > 0) {
+    forward = BALANCE.dashSpeed;
+  } else if (player.slide > 0 || player.boost > 0) {
+    forward = BALANCE.runSpeed * BALANCE.longJumpFactor;
+  }
   player.z -= forward * STEP;
   player.distance += forward * STEP;
 
@@ -205,7 +232,6 @@ export function stepPlayer(
     player.y = top;
     player.vy = 0;
     player.grounded = true;
-    player.cut = false;
   } else {
     player.y = nextY;
     player.grounded = false;
