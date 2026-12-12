@@ -1,0 +1,246 @@
+# Decision Records
+
+One row per decision. Status is `accepted`, `proposed` (needs owner sign-off) or `open`.
+A change to an accepted decision is a new row, not an edit of the old one. That is how a plan
+stays honest.
+
+Date of all rows below: 12 December 2026, unless stated.
+
+## 1. Index
+
+| ID | Decision | Status |
+|---|---|---|
+| D-01 | Renderer: Three.js 0.187 | accepted |
+| D-02 | Physics: Rapier 0.21, kinematic controller | accepted |
+| D-03 | Frontend: Vite 8 + TypeScript 7 + plain DOM | accepted |
+| D-04 | Multiplayer framework: Colyseus 0.18 | accepted |
+| D-05 | Session model: shared seed, isolated bodies | accepted |
+| D-06 | Hosting: Cloudflare Pages + Fly.io | accepted |
+| D-07 | Database: Neon Postgres | accepted |
+| D-08 | Analytics: own endpoint, no third-party script | accepted |
+| D-09 | Run length 45 s–3 min; session 15–25 min | accepted |
+| D-10 | Three difficulty tiers, max gap 4.5 m | accepted |
+| D-11 | Checkpoints in practice; one score-priced revive in ranked | accepted |
+| D-12 | MVP content: 9 segments at M2, 18 at M3 | accepted |
+| D-13 | Events announced, never stacked early | accepted |
+| D-14 | Score validation by replay with tolerance | accepted |
+| D-15 | Game title: Skyprism | accepted |
+| D-16 | Code licence GPL-3.0 | **proposed** |
+| D-17 | Ads behind `AdProvider`, ship `none` | accepted; provider **open** |
+| D-18 | Age positioning and privacy stance | **open** |
+| D-19 | Launch region: India-first or global | **open** |
+| D-20 | A kill switch for every system | accepted |
+| D-21 | Quality tiers, no post-processing | accepted |
+| D-22 | Replay cost fallback if p95 > 2 s | accepted, measured at M4 |
+| D-23 | No accounts in MVP | accepted |
+| D-24 | Content version is part of seed derivation | accepted |
+| D-25 | Pin TypeScript 6.x if TS 7 tooling lags | accepted |
+| D-26 | Pause policy: free in practice, ranked loses top-100 | accepted |
+| D-27 | No name or domain purchase before the registry check | accepted |
+| D-28 | One 10-day sprint to a public test build | accepted |
+| D-29 | Revive returns to the last checkpoint passed | accepted |
+
+## 2. Details
+
+### D-01 Renderer: Three.js 0.187
+
+Comparison and sources: `RESEARCH.md` §2. Three.js has the smallest API that covers the need and
+leaves the frame loop to us. Babylon's extras (inspector, built-in physics, GUI) are replaced by
+Rapier and DOM, so they do not pay for their size. PlayCanvas is editor-centric. Revisit only if
+the render budget in `PERFORMANCE.md` cannot be met.
+
+### D-02 Physics: Rapier 0.21
+
+`RESEARCH.md` §3. The same WASM module runs in the browser and in Node, so `packages/sim` is one
+implementation for play and validation. `cannon-es` has had no release since August 2022 and has
+no character controller. Risk: WASM float divergence across browsers, handled by D-14.
+
+### D-03 Frontend: Vite + TypeScript + DOM
+
+`RESEARCH.md` §4. Menus are text and boxes; a UI framework adds bytes and a second state system
+for no benefit. TypeScript 7.0.2 is the current line but is new; see D-25.
+
+### D-04 Multiplayer: Colyseus 0.18
+
+`RESEARCH.md` §5. Rooms, matchmaking, lifecycle and state diffing are the parts that take weeks
+to write. TypeScript on both sides, MIT, self-hostable. Rejected: Nakama (Go core), Photon
+(commercial, C#-first), custom `ws`.
+
+### D-05 Shared seed, isolated bodies
+
+`GDD.md` §8, `MULTIPLAYER.md`. Each client simulates only its own body from a server seed. The
+server does not simulate 8 characters at 30 Hz. This removes prediction and rollback bugs and
+keeps the room cheap. It gives up shared physics interaction (players cannot push each other),
+which is not a feature this game needs.
+
+Cost accepted: players can see a small disagreement in each other's position. At 10 Hz with
+interpolation that is invisible in a non-contact game.
+
+### D-06 Hosting: Cloudflare Pages + Fly.io
+
+`RESEARCH.md` §7. Static client on a free CDN, one small Fly machine for rooms and API. Render
+was rejected because WebSocket replies count as bandwidth at $0.15/GB. Durable Objects were
+rejected because a game-loop room maps to a Node process with less work.
+
+### D-07 Database: Neon Postgres
+
+`ARCHITECTURE.md` §6. Relational data, a small best-score table, one indexed leaderboard query.
+Free tier covers development. Add Redis only when a second server process exists.
+
+### D-08 Analytics: own endpoint
+
+`RESEARCH.md` §8, `ANALYTICS.md`. Aggregate counters, no cookies, no vendor script, no consent
+surface beyond ads. Rejected: PostHog and Plausible (extra vendor and script for eight
+questions), Cloudflare Web Analytics alone (page views only, no gameplay events).
+
+### D-09 Short runs, long sessions
+
+`GDD.md` §2.2 fixed the ambiguity in v2.0. A run is 45 s to 3 min. A session is 15–25 min and
+holds 8–12 runs. This is why results and Rematch are one press.
+
+### D-10 Three tiers, gap cap 4.5 m
+
+`GDD.md` §7.3, `GAMEPLAY.md` §3.4, `GENERATION.md` §4. The 4.5 m cap sits inside the 5.00 m jump
+reach. Reaction time is the real difficulty knob, not gap width. Changing the cap needs a
+physics re-measure and a new record.
+
+### D-11 Practice checkpoints, one score-priced revive in ranked
+
+`GDD.md` §5.4. Fixes the v2.0 contradiction between endless scoring and free checkpoints. Ranked
+revive costs 25% of the score, once. Practice has free checkpoints and never submits.
+
+### D-12 Content cut for MVP
+
+`GDD.md` §7.5. 9 segments and 4 families at M2; 18 segments, 12 obstacle types at M3. The 30
+segment target is post-launch. Reason: level design is the expensive part and variety must be
+judged by a bot and by players, not by counting files.
+
+### D-13 Events announced and limited
+
+`GDD.md` §7.4. One event at a time below 600 m, announced one segment (8 s) ahead, never in a
+precision segment. An unannounced physics change reads as an unfair death.
+
+### D-14 Replay validation with tolerance, not bit-exact
+
+`MULTIPLAYER.md` §5. WASM float maths is not guaranteed identical across browsers, so the server
+accepts distance within max(2 m, 0.5%) and score within max(50, 2%). A bit-exact claim would be
+false. The server score is always the published score.
+
+### D-15 Game title: Skyprism — accepted
+
+`NAMING.md` §2. The owner chose **Skyprism** on 12 December 2026. On that date no shipped game,
+app or product with that name was found, `p4inz-code/skyprism` was a 404, and the unscoped npm name
+was free. Vaultfall and Riftstep stay banned; both are shipped games.
+
+Cost: the registry check is not done. Do not buy a domain, pay for a logo or order store art until
+USPTO, EUIPO and TMview show no conflict in classes 9 and 41. If the check fails, `Zephyrift` is
+the next name and `Ledgebreak` the one after it.
+
+The internal code stays `PVL` in file names, storage keys (`pv.profile.v1`) and the input log
+magic (`PVL1`). This keeps a later rename away from player data.
+
+### D-16 Code licence GPL-3.0 — proposed
+
+`README.md`, `MONETIZATION.md` §6. GPL-3.0 requires that players can get the source, which a
+public repo already gives. It does not restrict monetisation. Risk: some portals and publishers
+prefer permissive terms; GPL also interacts with any ad SDK licence. Alternative: MIT, which is
+simpler for a portal SDK integration. **Needs the owner's yes.** Do not write `LICENSE` until
+then.
+
+### D-17 Ads behind an interface, ship `none`
+
+`GDD.md` §11, `MONETIZATION.md` §7. The game must be complete and shippable with no ads. The
+provider is chosen at M5 by the decision path, not now, because approval for a games-only site is
+uncertain. Rewarded ads never give score, revive or leaderboard access.
+
+### D-18 Age positioning and privacy — open
+
+`SECURITY.md` §6, `GDD.md` §13.5. If the game targets a family audience, ads must be
+contextual-only and the consent path needs a child route. This changes the ad SDK, the privacy
+page and possibly the store rating. It does not change the game. Needs the owner's answer before
+M5.
+
+### D-19 Launch region — open
+
+`GDD.md` §13.4, `MONETIZATION.md` §5. India-first (Mumbai region) has 6× the egress price at
+$0.12/GB versus $0.02/GB. Global from day one spreads latency and cost. Needs the owner's answer
+before M4 load testing, because the region changes the numbers.
+
+### D-20 A kill switch for every system
+
+`ARCHITECTURE.md` §1.5. Ads, analytics, multiplayer and leaderboard submit each have a
+server-side flag. Any one can be turned off without a deploy of the client. Solo play is never
+behind a switch. Reason: a broken system must not take the game down.
+
+### D-21 Quality tiers, no post-processing
+
+`PERFORMANCE.md` §3. Three tiers picked by a 2-second frame check, changeable in settings.
+Post-processing is banned in MVP because it is the fastest way to lose the mobile frame budget.
+Shadows are desktop-only and player-only.
+
+### D-22 Replay cost fallback
+
+`MULTIPLAYER.md` §5.1. Target is p95 ≤ 1.5 s per replay. If the M4 load test shows p95 > 2 s, the
+plan is: full validation for scores that would enter the top 100, random 10% of the rest
+immediately, and the remainder in a nightly batch, hidden from the board until checked. This is
+a measured fallback, not a guess to apply now.
+
+### D-23 No accounts in MVP
+
+`GDD.md` §10. Guest token only. Accounts, cross-device sync, friends and a shop are post-launch.
+Reason: an account system adds auth, recovery, email, privacy duties and support, and buys
+nothing for a 3-minute score run.
+
+### D-24 Content version in the seed
+
+`ARCHITECTURE.md` §5, `GENERATION.md` §2.1. A content edit changes every course. Old scores keep
+their leaderboard entry but cannot be re-verified. Say this in the UI copy if a score under
+review is ever shown; do not pretend old scores can be replayed forever.
+
+### D-25 Pin TypeScript 6.x if TS 7 tooling lags
+
+`RESEARCH.md` §4 notes this caution. TypeScript 7.0.2 is the native compiler line. If Vite or a
+lint plugin does not work with it at M1 setup, pin the last 6.x release, write the version in
+`package.json`, and record the reason here. Do not spend M1 debugging the toolchain.
+
+### D-26 Pause policy
+
+`GAMEPLAY.md` §9. Pausing freezes hazards, so in a ranked run a pause is removed from weekly
+top-100 eligibility. Practice pauses freely. The pause button stays visible on mobile, because a
+player who cannot pause will just leave the tab, which is worse for everyone.
+
+### D-27 No name or domain purchase before the registry check
+
+`NAMING.md` §4. A domain or a logo bought before a trademark knockout search is money spent on
+a name that may have to change. The internal code `PVL` covers file names and storage keys, so a
+rename does not touch them.
+
+### D-28 One 10-day sprint to a public test build
+
+`ROADMAP.md`. The five-milestone plan was correct for a launch but too slow for a first test.
+Sprint 1 builds solo play only: 9 segments, generator, score, results, tutorial, touch controls
+and a static deploy. Server, multiplayer, progression and ads move to Sprint 2–5.
+
+Cost: no leaderboard and no server-side score in the test build. A tester who wants to compete
+must wait. Reason for the trade: the product risk is the feel of the jump, and only a playable
+build answers that question. Reverse this if the test needs online scores; that would add the
+server and replay work of Sprint 2 to the first sprint, and the date would move.
+
+### D-29 Revive returns to the last checkpoint passed
+
+`GDD.md` §5.4 and `GAMEPLAY.md` §8. The GDD said "next checkpoint", the gameplay document said
+"last checkpoint". The last checkpoint is the fair choice: a revive must not move a player
+forward past a section they did not clear.
+
+The revive costs 25% of the score at that moment. It never costs money, and it is not for sale.
+This clarifies D-11. One revive per ranked run stays.
+
+## 3. How to add a decision
+
+1. Pick the next free `D-nn`.
+2. Write one row in §1 and one short section in §2: the choice, the reason, the cost, and what
+   would make you reverse it.
+3. Name the document and section it affects, and update that document in the same change.
+4. If it changes a fixed number, update `STATUS.md` too.
+
+A decision without a cost is a wish. Write the cost down.

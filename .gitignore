@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+build/
+.vite/
+
+# local env and secrets (never commit keys)
+.env
+.env.*
+!.env.example
+
+# test and coverage output
+coverage/
+*.log
+
+# editors and OS
+.vscode/
+.idea/
+.vs/
+*.user
+Thumbs.db
+.DS_Store
+
+# private working notes and plans (kept locally, never pushed)
+/plans/
+/docs/SESSION_HISTORY.md
+
+# temp files
+*.tmp
