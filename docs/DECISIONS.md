@@ -40,6 +40,7 @@ Date of all rows below: 12 December 2026, unless stated.
 | D-28 | One 10-day sprint to a public test build | accepted |
 | D-29 | Revive returns to the last checkpoint passed | accepted |
 | D-30 | No public URL until the local build is proved stable | accepted |
+| D-31 | Day 2 collision: flat box tops in the sim, Rapier still due | accepted |
 
 ## 2. Details
 
@@ -257,6 +258,23 @@ spread across ten days of a public URL.
 
 Reversal: the owner says a preview URL may go up earlier. Then the URL is marked "preview, may
 break" in the tester guide, and it is never called stable.
+
+### D-31 Day 2 collision: flat box tops in the sim, Rapier still due
+
+`GAMEPLAY.md` §2, `packages/sim/src/move.ts`. D-02 picks Rapier for the character controller. Day 2
+needs run, strafe, jump, coyote, buffer, jump cut, slide and the kill plane, and none of them needs a
+physics world: the course is flat boxes.
+
+The body tests a 0.35 m radius circle against box tops inside the sim. The same code runs in the
+Node tests and in the browser with no WASM, so every timing in `GAMEPLAY.md` §3 is checked by the
+same function that plays the game.
+
+Cost: no side blocking against tall geometry, no walking a slope over 50°, no shape cast for a
+ceiling. The day 2 course has none of these. Rapier arrives when a segment needs side blocking
+(day 3) or a moving and rotating hazard (day 5), whichever comes first.
+
+Reverse this if a segment needs slope walking or push-out. Then D-02 applies and this box layer
+stays as the test collision only.
 
 ## 3. How to add a decision
 

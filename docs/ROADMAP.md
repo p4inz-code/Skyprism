@@ -1,6 +1,6 @@
 # Sprint 1: one sprint to a test build
 
-Status: **plan only. No code written.** This document replaces the five-milestone roadmap.
+Status: **Sprint 1 in progress. Day 2 done.** This document replaces the five-milestone roadmap.
 The game is ready for outside testing at the end of **one sprint of 10 working days**, by one
 developer.
 

@@ -48,6 +48,24 @@ body {
   line-height: 1.5;
 }
 
+#notice {
+  position: absolute;
+  top: calc(24px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+#notice[hidden] {
+  display: none;
+}
+
 #build-tag {
   position: absolute;
   left: 16px;

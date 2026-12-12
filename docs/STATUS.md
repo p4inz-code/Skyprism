@@ -2,7 +2,7 @@
 
 Last update: 12 December 2026.
 
-**State: Sprint 1, day 1 done. Workspace, scene, fixed step and design preview exist. No movement.**
+**State: Sprint 1, day 2 done. Movement runs on a local test course. No generator, score or HUD yet.**
 The repository is public at <https://github.com/p4inz-code/Skyprism>. No public game URL exists, by
 D-30.
 
@@ -11,6 +11,7 @@ D-30.
 | Day | Done | Check |
 |---|---|---|
 | 1 | npm workspace (`apps/client`, `packages/sim`), Vite + TS, Three.js scene, fixed 60 Hz step, design preview in `demo/` | `typecheck`, 7 tests and `build` pass. Preview waits for owner approval |
+| 2 | Movement in `packages/sim`: run, strafe, jump, coyote, buffer, jump cut, slide, kill plane, box collision (D-31). Day 2 test course in `packages/sim/src/course.ts`. Keyboard input and third-person camera in the client | `typecheck`, 17 tests and `build` pass. Jump reach 5.00 m ± 0.05 m in tests. Four gaps (2.0, 3.0, 4.0, 4.5 m) crossed with real key presses in Chrome at 60 steps/s |
 
 ## Documents
 
@@ -32,7 +33,7 @@ D-30.
 | `docs/ANALYTICS.md` | Complete (event list, metrics, privacy) |
 | `docs/NAMING.md` | Complete (shortlist, checks, next steps) |
 | `docs/ROADMAP.md` | Complete (one 10-day sprint, 12 acceptance tests) |
-| `docs/DECISIONS.md` | Complete (D-01 to D-29) |
+| `docs/DECISIONS.md` | Complete (D-01 to D-31) |
 | `docs/DESIGN_RULES.md` | Complete (the game's own visual language) |
 | `docs/REPO_STANDARD.md` | Complete (how the repo matches kanvaz, kinoz and beamdrop) |
 | `docs/KNOWN_ISSUES.md` | Complete (what is unbuilt or unmeasured) |
@@ -98,11 +99,10 @@ Nothing blocks the test build. These block only the public repo or the public la
 
 ## Next step
 
-1. Owner reads `ROADMAP.md` and `AUDIT.md`, then approves or amends the sprint.
-2. Answer the licence question if the repository will be public during the sprint.
-3. Start day 1: workspace, empty scene, deploy to Cloudflare Pages. Keep the URL live from that
-   day.
-4. Stop at the day 2 gate and test the jump with three people before any content work.
+1. Day 2 is done and runs on `127.0.0.1`. No public URL, by D-30.
+2. Day 3: segment geometry builders, pooling, three segments and the streaming window.
+3. Day 2 also opens the feel gate: three people test the jump before content work starts
+   (`ROADMAP.md` §6). That test has not run yet.
 
 The GDD rule still holds until approval: write no game code during the plan phase. The plan
 phase ends when the owner approves this sprint.

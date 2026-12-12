@@ -1,21 +1,35 @@
 import * as THREE from 'three';
-import { STEP, createClock, advance } from '@skyprism/sim';
+import {
+  STEP,
+  createClock,
+  advance,
+  createPlayer,
+  stepPlayer,
+  isSliding,
+  courseSolids,
+  TEST_COURSE,
+  COURSE_START_Z,
+  COURSE_SPAWN_Z,
+  type MoveInput,
+  type Player,
+  type Solid,
+} from '@skyprism/sim';
 
-/* Day 1: an empty scene on a flat platform. No movement, no input, no score yet.
-   The fixed step is real: the loop below runs the simulation at 60 Hz and the
-   renderer at the display rate. The shard spin is driven by the step count, so a
-   stopped step is visible at once. */
+/* Day 2: the body runs forward by itself. The player strafes, jumps and slides.
+   Forward is -z. Movement lives in packages/sim and runs at a fixed 60 Hz. */
 
 const canvas = document.querySelector<HTMLCanvasElement>('#scene');
 const fallback = document.querySelector<HTMLParagraphElement>('#fallback');
 const stats = document.querySelector<HTMLPreElement>('#stats');
+const notice = document.querySelector<HTMLParagraphElement>('#notice');
 
-if (!canvas || !fallback || !stats) {
+if (!canvas || !fallback || !stats || !notice) {
   throw new Error('page parts missing');
 }
 const canvasEl = canvas;
 const fallbackEl = fallback;
 const statsEl = stats;
+const noticeEl = notice;
 
 function supportsWebGL2(): boolean {
   try {
@@ -30,16 +44,15 @@ if (!supportsWebGL2()) {
   canvasEl.hidden = true;
   fallbackEl.hidden = false;
 } else {
-  start(canvasEl, statsEl);
+  start(canvasEl, statsEl, noticeEl);
 }
 
-function start(target: HTMLCanvasElement, statsOut: HTMLPreElement): void {
-  // Palette from docs/UI-UX.md §2. Flat materials, one light, no shadows on day 1.
+function start(target: HTMLCanvasElement, statsOut: HTMLPreElement, noticeOut: HTMLParagraphElement): void {
   const COLOR = {
     bg: 0x0d1117,
     surface: 0x161c24,
-    surfaceTwo: 0x1f2731,
     line: 0x2b3542,
+    stone: 0x46525f,
     accent: 0x62d6c4,
     accentTwo: 0x8ab4ff,
   } as const;
@@ -55,14 +68,17 @@ function start(target: HTMLCanvasElement, statsOut: HTMLPreElement): void {
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(COLOR.bg);
-  scene.fog = new THREE.Fog(COLOR.bg, 26, 82);
+  scene.fog = new THREE.Fog(COLOR.bg, 32, 92);
 
-  const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 140);
-  camera.position.set(0, 3.3, 7.2);
-  camera.lookAt(0, 1.0, -4);
+  const camera = new THREE.PerspectiveCamera(
+    window.innerHeight > window.innerWidth ? 78 : 70,
+    window.innerWidth / window.innerHeight,
+    0.1,
+    160,
+  );
 
-  scene.add(new THREE.HemisphereLight(COLOR.accentTwo, COLOR.surface, 1.1));
-  scene.add(new THREE.AmbientLight(0xffffff, 0.25));
+  scene.add(new THREE.HemisphereLight(COLOR.accentTwo, COLOR.surface, 1.5));
+  scene.add(new THREE.AmbientLight(0xffffff, 0.4));
 
   const sun = new THREE.DirectionalLight(0xdfe8f2, 2.0);
   sun.position.set(6, 10, 5);
@@ -71,45 +87,116 @@ function start(target: HTMLCanvasElement, statsOut: HTMLPreElement): void {
   const flat = (color: number): THREE.MeshLambertMaterial =>
     new THREE.MeshLambertMaterial({ color, flatShading: true });
 
-  const stone = flat(0x38424f);
+  const stone = flat(COLOR.stone);
   const trim = flat(COLOR.line);
   const playerSkin = flat(COLOR.accent);
   const shardSkin = flat(COLOR.accentTwo);
 
-  function slab(
-    width: number,
-    height: number,
-    depth: number,
-    x: number,
-    y: number,
-    z: number,
-    material: THREE.Material,
-  ): THREE.Mesh {
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(width, height, depth), material);
-    mesh.position.set(x, y, z);
-    scene.add(mesh);
-    return mesh;
+  const solids: Solid[] = courseSolids();
+
+  // Course: one slab per piece, top face at the piece height.
+  let front = COURSE_START_Z;
+  for (const piece of TEST_COURSE) {
+    front -= piece.gap;
+    const back = front - piece.length;
+    const top = -piece.drop;
+    const slab = new THREE.Mesh(
+      new THREE.BoxGeometry(piece.width, 0.6, piece.length),
+      stone,
+    );
+    slab.position.set(0, top - 0.3, (front + back) / 2);
+    scene.add(slab);
+
+    const lip = new THREE.Mesh(new THREE.BoxGeometry(piece.width + 0.12, 0.1, piece.length + 0.12), trim);
+    lip.position.set(0, top - 0.34, (front + back) / 2);
+    scene.add(lip);
+    front = back;
   }
 
-  // The path sits with its top face at y = 0. GROUND_Y in the sim agrees.
-  slab(4, 0.6, 34, 0, -0.3, -10, stone);
-  slab(4.2, 0.08, 34, 0, 0.02, -10, trim);
+  // Ruins either side, so the eye has depth and the camera has a frame.
+  const ruin = (w: number, h: number, d: number, x: number, z: number): void => {
+    const block = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), stone);
+    block.position.set(x, h / 2 - 0.2, z);
+    scene.add(block);
+  };
+  ruin(1.6, 2.4, 1.6, -3.9, -4);
+  ruin(1.2, 4.0, 1.2, -4.4, -12);
+  ruin(2.2, 1.2, 2.2, 4.1, -9);
+  ruin(1.0, 3.0, 1.0, 4.6, -20);
+  ruin(1.4, 5.0, 1.4, -5.0, -34);
 
-  // Broken ruins either side, so the eye has depth and the camera has a frame.
-  slab(1.6, 2.4, 1.6, -3.4, 1.2, -3, stone);
-  slab(1.2, 4.0, 1.2, -3.9, 2.0, -11, stone);
-  slab(2.2, 1.2, 2.2, 3.6, 0.6, -7, stone);
-  slab(1.0, 3.0, 1.0, 4.1, 1.5, -15, stone);
+  // Player: capsule radius 0.35, total height 1.8, feet on the origin.
+  const playerMesh = new THREE.Mesh(new THREE.CapsuleGeometry(0.35, 1.1, 4, 12), playerSkin);
+  scene.add(playerMesh);
 
-  const player = new THREE.Mesh(new THREE.CapsuleGeometry(0.32, 0.7, 4, 10), playerSkin);
-  player.position.set(0, 0.68, 0);
-  scene.add(player);
-
+  // One test shard, cosmetic only. Pickups are day 5 work.
   const shard = new THREE.Mesh(new THREE.OctahedronGeometry(0.22, 0), shardSkin);
-  shard.position.set(1.1, 1.1, -2.4);
+  shard.position.set(1.1, 1.1, -6);
   scene.add(shard);
 
-  // Fixed step. The accumulator, the clamp and the alpha live in packages/sim.
+  const player: Player = createPlayer(0, COURSE_SPAWN_Z);
+  playerMesh.position.set(player.x, player.y + 0.9, player.z);
+
+  const keys = new Set<string>();
+  const input: MoveInput = { strafe: 0, jumpHeld: false, jumpQueued: false, slideQueued: false };
+  let restartAt = 0;
+
+  function reset(): void {
+    player.x = 0;
+    player.y = 0;
+    player.z = COURSE_SPAWN_Z;
+    player.vx = 0;
+    player.vy = 0;
+    player.distance = 0;
+    player.grounded = true;
+    player.coyote = 0;
+    player.buffer = 0;
+    player.slide = 0;
+    player.recovery = 0;
+    player.cut = false;
+    player.dead = false;
+    restartAt = 0;
+    noticeOut.hidden = true;
+    snapCamera();
+  }
+
+  function readInput(): MoveInput {
+    const left = keys.has('KeyA') || keys.has('ArrowLeft');
+    const right = keys.has('KeyD') || keys.has('ArrowRight');
+    input.strafe = (right ? 1 : 0) - (left ? 1 : 0);
+    input.jumpHeld = keys.has('Space');
+    return input;
+  }
+
+  window.addEventListener('keydown', (event) => {
+    const code = event.code;
+    if (
+      code === 'Space' ||
+      code === 'ArrowLeft' ||
+      code === 'ArrowRight' ||
+      code === 'ArrowUp' ||
+      code === 'ArrowDown'
+    ) {
+      event.preventDefault();
+    }
+    if (event.repeat) return;
+    if (code === 'Space') input.jumpQueued = true;
+    if (code === 'ControlLeft' || code === 'ControlRight' || code === 'KeyS' || code === 'ShiftLeft') {
+      input.slideQueued = true;
+    }
+    if (code === 'KeyR') reset();
+    keys.add(code);
+  });
+
+  window.addEventListener('keyup', (event) => {
+    keys.delete(event.code);
+  });
+
+  window.addEventListener('blur', () => {
+    keys.clear();
+    input.jumpHeld = false;
+  });
+
   const clock = createClock();
   let last = performance.now();
   let stepTotal = 0;
@@ -119,14 +206,46 @@ function start(target: HTMLCanvasElement, statsOut: HTMLPreElement): void {
   let alpha = 0;
 
   function tick(): void {
-    // Day 1 has nothing to simulate. Day 2 puts the player body here.
+    const events = stepPlayer(player, input, solids);
+    input.jumpQueued = false;
+    input.slideQueued = false;
     stepTotal += 1;
+    if (events.died) {
+      restartAt = performance.now() + 1600;
+      noticeOut.textContent = `You fell at ${Math.floor(player.distance)} m. Restarting.`;
+      noticeOut.hidden = false;
+    }
   }
 
+  const cameraTarget = new THREE.Vector3();
+  const desiredTarget = new THREE.Vector3();
+
+  function snapCamera(): void {
+    camera.position.set(player.x, player.y + 2.0, player.z + 4.5);
+    cameraTarget.set(player.x, player.y + 0.15, player.z - 6);
+    camera.lookAt(cameraTarget);
+  }
+
+  function followCamera(delta: number): void {
+    // 4.5 m behind, 2.0 m above the feet, looking 6 m ahead and slightly down.
+    camera.position.lerp(
+      desiredTarget.set(player.x, player.y + 2.0, player.z + 4.5),
+      1 - Math.exp(-8 * delta),
+    );
+    cameraTarget.lerp(
+      desiredTarget.set(player.x, player.y + 0.15, player.z - 6),
+      1 - Math.exp(-6 * delta),
+    );
+    camera.lookAt(cameraTarget);
+  }
+
+  snapCamera();
+
   function frame(now: number): void {
-    const delta = (now - last) / 1000;
+    const delta = Math.min((now - last) / 1000, 0.25);
     last = now;
 
+    readInput();
     const stepped = advance(clock, delta);
     for (let i = 0; i < stepped.steps; i += 1) {
       tick();
@@ -135,10 +254,16 @@ function start(target: HTMLCanvasElement, statsOut: HTMLPreElement): void {
     framesThisWindow += 1;
     alpha = stepped.alpha;
 
-    // Cosmetic only, and driven by the step count: if the step stops, the spin stops.
+    if (player.dead && restartAt > 0 && now >= restartAt) reset();
+
+    // The draw reads the last fixed state. Interpolation arrives with the course work.
+    playerMesh.position.set(player.x, player.y + (isSliding(player) ? 0.45 : 0.9), player.z);
+    playerMesh.scale.y = isSliding(player) ? 0.5 : 1;
+
     shard.rotation.y = stepTotal * STEP * 0.9;
     shard.position.y = 1.1 + Math.sin(stepTotal * STEP * 1.4) * 0.08;
 
+    followCamera(delta);
     renderer.render(scene, camera);
 
     if (now - windowStart >= 500) {
@@ -147,7 +272,9 @@ function start(target: HTMLCanvasElement, statsOut: HTMLPreElement): void {
         `steps  ${(stepsThisWindow / seconds).toFixed(1)} /s  target 60`,
         `frames ${(framesThisWindow / seconds).toFixed(1)} /s`,
         `alpha  ${alpha.toFixed(2)}`,
-        `step   ${(STEP * 1000).toFixed(2)} ms`,
+        `distance ${player.distance.toFixed(1)} m`,
+        `feet   ${player.y.toFixed(2)} m`,
+        `state  ${player.dead ? 'dead' : isSliding(player) ? 'slide' : player.grounded ? 'ground' : 'air'}`,
       ].join('\n');
       stepsThisWindow = 0;
       framesThisWindow = 0;
@@ -159,11 +286,16 @@ function start(target: HTMLCanvasElement, statsOut: HTMLPreElement): void {
 
   window.addEventListener('resize', () => {
     camera.aspect = window.innerWidth / window.innerHeight;
+    camera.fov = window.innerHeight > window.innerWidth ? 78 : 70;
     camera.updateProjectionMatrix();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight, false);
   });
 
-  statsOut.hidden = !new URLSearchParams(window.location.search).has('debug');
+  const debug = new URLSearchParams(window.location.search).has('debug');
+  statsOut.hidden = !debug;
+  if (debug) {
+    (window as unknown as { skyprism: unknown }).skyprism = { player, solids, input };
+  }
   requestAnimationFrame(frame);
 }
