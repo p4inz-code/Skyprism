@@ -9,3 +9,4 @@
 - [ ] No browser or system control used in place of our own
 - [ ] Docs, CHANGELOG and docs/STATUS.md updated if a number or behaviour changed
 - [ ] Nothing untested is described as done
+- [ ] I'm OK with my contribution being released under GPLv3 plus ADDITIONAL_TERMS.md

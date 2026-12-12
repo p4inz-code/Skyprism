@@ -13,8 +13,8 @@ to install.
   security, money, analytics, naming, decisions, status and design rules.
 - Title: **Skyprism** (`docs/DECISIONS.md` D-15). The registry check is still due.
 - Repository files: rules, support, privacy, security policy, issue templates and editor config.
+- Licence: GPL-3.0 with additional terms (`LICENSE`, `ADDITIONAL_TERMS.md`).
 
 ### Notes
 
 - Nothing here was tested in a running game, because no game code exists.
-- The licence is not chosen. `LICENSE` is added when the owner answers (`docs/DECISIONS.md` D-16).

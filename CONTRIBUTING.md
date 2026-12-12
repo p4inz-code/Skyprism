@@ -20,8 +20,12 @@ Skyprism is in the plan phase. There is no game code yet, so there is nothing to
 
 ## Licence
 
-No licence is chosen yet (`docs/DECISIONS.md` D-16). Do not send code until the owner picks one.
-Until then, a contribution has no agreed licence terms, and that is a problem for both sides.
+Skyprism is GPL-3.0 with the additional terms in [ADDITIONAL_TERMS.md](ADDITIONAL_TERMS.md).
+By contributing you agree that your work is released under those terms. Your authorship stays in
+the git history.
+
+The terms in short: credit the author, mark a changed version as changed, and give a fork its own
+name. The code itself stays free and open.
 
 ## Commit and pull request
 

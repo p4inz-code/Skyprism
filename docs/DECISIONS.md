@@ -25,7 +25,7 @@ Date of all rows below: 12 December 2026, unless stated.
 | D-13 | Events announced, never stacked early | accepted |
 | D-14 | Score validation by replay with tolerance | accepted |
 | D-15 | Game title: Skyprism | accepted |
-| D-16 | Code licence GPL-3.0 | **proposed** |
+| D-16 | Code licence: GPL-3.0 with additional terms | accepted |
 | D-17 | Ads behind `AdProvider`, ship `none` | accepted; provider **open** |
 | D-18 | Age positioning and privacy stance | **open** |
 | D-19 | Launch region: India-first or global | **open** |
@@ -139,13 +139,18 @@ the next name and `Ledgebreak` the one after it.
 The internal code stays `PVL` in file names, storage keys (`pv.profile.v1`) and the input log
 magic (`PVL1`). This keeps a later rename away from player data.
 
-### D-16 Code licence GPL-3.0 (proposed)
+### D-16 Code licence: GPL-3.0 with additional terms (accepted)
 
-`README.md`, `MONETIZATION.md` §6. GPL-3.0 requires that players can get the source, which a
-public repo already gives. It does not restrict monetisation. Risk: some portals and publishers
-prefer permissive terms; GPL also interacts with any ad SDK licence. Alternative: MIT, which is
-simpler for a portal SDK integration. **Needs the owner's yes.** Do not write `LICENSE` until
-then.
+`LICENSE`, `ADDITIONAL_TERMS.md`, `MONETIZATION.md` §6. The owner chose this on 12 December 2026,
+the same terms as `kinoz`. GPL-3.0 requires that anyone who gets a shared copy can get the source,
+which a public repo already gives. It does not block display ads or a paid copy.
+
+The additional terms, allowed by GPLv3 section 7, keep three things: the credit on the about
+screen, a mark on a changed version, and the name Skyprism for this project only.
+
+Cost: some portals and publishers prefer permissive terms, and an ad SDK licence has to be read
+against the GPL before Sprint 5. If a portal refuses the GPL, the owner can grant that portal a
+separate permission, or this decision is replaced with MIT as a new row.
 
 ### D-17 Ads behind an interface, ship `none`
 

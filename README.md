@@ -14,7 +14,7 @@ documents only.
 | Model | Free to play, display advertising at launch |
 | Engine | Three.js (see `docs/RESEARCH.md`) |
 | Language | TypeScript |
-| Code licence | GPL-3.0 (proposed, see `docs/DECISIONS.md` D-16) |
+| Code licence | GPL-3.0 with additional terms (`LICENSE`, `ADDITIONAL_TERMS.md`) |
 | Game title | **Skyprism** (D-15). Name chosen; the registry check is still due |
 
 ## Repository
@@ -49,8 +49,8 @@ Read in this order:
 17. `docs/DECISIONS.md`: every decision and its reason.
 18. `docs/DESIGN_RULES.md`: the game's own visual language.
 
-Root files: `P4INZ_RULES.md` (standing rules, master copy from `p4inz-code/kanvaz`), `CHANGELOG.md`,
-`CONTRIBUTING.md`, `SUPPORT.md`, `PRIVACY.md`, `SECURITY.md`.
+Root files: `P4INZ_RULES.md` (standing rules, master copy from `p4inz-code/kanvaz`), `LICENSE`,
+`ADDITIONAL_TERMS.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SUPPORT.md`, `PRIVACY.md`, `SECURITY.md`.
 
 ## Planned repository layout
 
@@ -87,5 +87,7 @@ The sprint ships no server. `npm run dev:server` arrives in Sprint 2.
 
 ## Licence
 
-Code: GPL-3.0 (to be confirmed). Art, audio and font assets need their own licence records.
+Code: GPL-3.0, plus the additional terms in `ADDITIONAL_TERMS.md`. The game can be sold, changed
+and shared, and every shared version stays open source with the credit kept. Art, audio and font
+assets need their own licence records.
 See `docs/DECISIONS.md` D-16 and `docs/MONETIZATION.md` §6.

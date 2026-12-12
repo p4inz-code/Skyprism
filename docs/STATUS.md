@@ -29,6 +29,7 @@ The repository is public at <https://github.com/p4inz-code/Skyprism> and holds d
 | `docs/DESIGN_RULES.md` | Complete (the game's own visual language) |
 | `docs/STATUS.md` | This file |
 | `P4INZ_RULES.md` | Master copy from `p4inz-code/kanvaz`, unedited |
+| `LICENSE`, `ADDITIONAL_TERMS.md` | Complete (GPL-3.0 plus credit, change-mark and name terms) |
 | `README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SUPPORT.md`, `PRIVACY.md`, `SECURITY.md` | Complete |
 
 ## The sprint
@@ -77,7 +78,7 @@ Nothing blocks the test build. These block only the public repo or the public la
 
 | # | Question | Blocks | Needed by |
 |---|---|---|---|
-| 1 | Licence: GPL-3.0 or MIT (D-16) | Making the repository public | Before the first public commit |
+| 1 | Licence (D-16) | **Answered: GPL-3.0 with additional terms.** `LICENSE` and `ADDITIONAL_TERMS.md` are in the repo. | Nothing |
 | 2 | Title (D-15) | **Answered: Skyprism.** Registry check still due before paid art or a domain. | Before paid art or a domain |
 | 3 | Ad route: own site or portal (D-17) | Launch plan | Sprint 5 |
 | 4 | Age positioning: 13+ or family (D-18) | Ad SDK and privacy page | Sprint 5 |
