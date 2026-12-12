@@ -1,4 +1,4 @@
-# Game Design Document (v2.1 — refined)
+# Game Design Document (v2.1, refined)
 
 Source: master design document v2.0, audited and refined here.
 Status: **approved for planning, pending owner sign-off on the open questions in §9.**
@@ -185,7 +185,7 @@ Never force a wait. Results screen arrives in under 1 s after the fall and holds
 primary button: **Play again**. Spectating other players is optional and never a gate.
 
 Results show: final score, distance, time, best score, position (if ranked), the death cause in
-one short line ("fell at 312 m — gap after the swinging hammer"), XP earned, challenge progress.
+one short line ("fell at 312 m: gap after the swinging hammer"), XP earned, challenge progress.
 
 ### 6.2 First run (no separate tutorial)
 
@@ -314,9 +314,9 @@ font scale 100–130%, and a pause on tab blur.
 
 | System | In MVP | Later |
 |---|---|---|
-| Local profile (name, best score, settings) | Yes | — |
-| XP and level | Yes | — |
-| Starter characters (3) + 6 colour variants | Yes | — |
+| Local profile (name, best score, settings) | Yes | none |
+| XP and level | Yes | none |
+| Starter characters (3) + 6 colour variants | Yes | none |
 | Achievements (12) | Yes | more |
 | Daily challenge (one seed per day) | Yes | weekly |
 | Leaderboard (global, weekly) | Yes | seasonal |

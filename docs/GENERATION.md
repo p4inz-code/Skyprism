@@ -1,4 +1,4 @@
-# Course Generation — seed to segments, and fairness
+# Course Generation: seed to segments, and fairness
 
 The generator turns one 32-bit seed into a list of segment descriptors. It is pure, fast and
 has no side effects. The client calls it for play. The server calls it to validate a score.

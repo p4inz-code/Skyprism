@@ -1,4 +1,4 @@
-# Plan audit — 12 December 2026
+# Plan audit, 12 December 2026
 
 Scope: all 16 plan documents, checked for internal contradictions, wrong arithmetic, missing
 numbers and scope that does not fit one sprint. No game code was written.

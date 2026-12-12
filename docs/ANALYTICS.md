@@ -1,4 +1,4 @@
-# Analytics — events, metrics and privacy
+# Analytics: events, metrics and privacy
 
 Own endpoint, own aggregates, no third-party script, no cookies in MVP (`RESEARCH.md` §8).
 `POST /api/events` takes a small batch, validates with Zod, and increments daily counters.

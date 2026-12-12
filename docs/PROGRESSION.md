@@ -1,4 +1,4 @@
-# Progression — XP, levels, unlocks, achievements
+# Progression: XP, levels, unlocks, achievements
 
 Scope for MVP: `GDD.md` §10. Local profile, XP and level, 3 starter characters plus 6 colour
 variants, 12 achievements, one daily challenge, one weekly leaderboard. No accounts, no shop,
@@ -62,7 +62,7 @@ who joins today can reach the top of the leaderboard today.
 | Colour: default 3 | 1 | colour variants |
 | Runner 3 "Kite" | 8 | character |
 | Colour variants 4–6 | 3, 6, 12 | colours |
-| Title badge "First 100" (reach 100 m) | — | achievement reward |
+| Title badge "First 100" (reach 100 m) | none | achievement reward |
 | Trail effect "dust" | 15 | cosmetic, no gameplay change |
 | Trail effect "spark" | 25 | cosmetic |
 

@@ -1,4 +1,4 @@
-# Sprint 1 — one sprint to a test build
+# Sprint 1: one sprint to a test build
 
 Status: **plan only. No code written.** This document replaces the five-milestone roadmap.
 The game is ready for outside testing at the end of **one sprint of 10 working days**, by one
@@ -58,7 +58,7 @@ Test 8 and 9 use the questions in `GAMEPLAY.md` §3.5.
 - Static deploy to Cloudflare Pages on every push to `main`.
 - Feedback link, tester guide, known-issues list.
 
-### Out — later sprints
+### Out: later sprints
 
 Multiplayer, rooms, input log upload, replay validation, server score, leaderboard, accounts,
 XP, levels, achievements, daily challenge, practice mode, checkpoints and revive, ads, consent,

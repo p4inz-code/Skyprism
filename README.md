@@ -30,24 +30,24 @@ documents only.
 
 Read in this order:
 
-1. `docs/STATUS.md` — where the project is, and what is next.
-2. `docs/AUDIT.md` — what was wrong in the plan and how it was fixed.
-3. `docs/ROADMAP.md` — the one-sprint plan and its acceptance tests.
-4. `docs/GDD.md` — concept audit and the approved game design.
-5. `docs/GAMEPLAY.md` — movement, scoring and rules.
-6. `docs/GENERATION.md` — 3D course generation and fairness checks.
-7. `docs/ARCHITECTURE.md` — client, server and data design.
-8. `docs/MULTIPLAYER.md` — session model and score validation.
-9. `docs/RESEARCH.md` — technology comparison and sources.
-10. `docs/UI-UX.md` — interface and design system.
-11. `docs/PERFORMANCE.md` — frame and memory budgets.
-12. `docs/SECURITY.md` — threat model and anti-cheat.
-13. `docs/MONETIZATION.md` — advertising plan and running costs.
-14. `docs/ANALYTICS.md` — events and metrics.
-15. `docs/PROGRESSION.md` — XP, rating and unlocks.
-16. `docs/NAMING.md` — title shortlist and checks.
-17. `docs/DECISIONS.md` — every decision and its reason.
-18. `docs/DESIGN_RULES.md` — the game's own visual language.
+1. `docs/STATUS.md`: where the project is, and what is next.
+2. `docs/AUDIT.md`: what was wrong in the plan and how it was fixed.
+3. `docs/ROADMAP.md`: the one-sprint plan and its acceptance tests.
+4. `docs/GDD.md`: concept audit and the approved game design.
+5. `docs/GAMEPLAY.md`: movement, scoring and rules.
+6. `docs/GENERATION.md`: 3D course generation and fairness checks.
+7. `docs/ARCHITECTURE.md`: client, server and data design.
+8. `docs/MULTIPLAYER.md`: session model and score validation.
+9. `docs/RESEARCH.md`: technology comparison and sources.
+10. `docs/UI-UX.md`: interface and design system.
+11. `docs/PERFORMANCE.md`: frame and memory budgets.
+12. `docs/SECURITY.md`: threat model and anti-cheat.
+13. `docs/MONETIZATION.md`: advertising plan and running costs.
+14. `docs/ANALYTICS.md`: events and metrics.
+15. `docs/PROGRESSION.md`: XP, rating and unlocks.
+16. `docs/NAMING.md`: title shortlist and checks.
+17. `docs/DECISIONS.md`: every decision and its reason.
+18. `docs/DESIGN_RULES.md`: the game's own visual language.
 
 Root files: `P4INZ_RULES.md` (standing rules, master copy from `p4inz-code/kanvaz`), `CHANGELOG.md`,
 `CONTRIBUTING.md`, `SUPPORT.md`, `PRIVACY.md`, `SECURITY.md`.

@@ -1,4 +1,4 @@
-# Monetization — advertising plan and running costs
+# Monetization: advertising plan and running costs
 
 Status: plan only. No ad code until M5. The game ships with the `none` provider and is fully
 playable and fully monetisable-off.
@@ -41,7 +41,7 @@ menu may show a banner.
 
 | Provider | Model | Share or cost | Approval reality |
 |---|---|---|---|
-| `none` | no ads | — | Ships first. Used for development and for a clean launch. |
+| `none` | no ads | none | Ships first. Used for development and for a clean launch. |
 | Portal SDK (CrazyGames, Poki) | their site, their ads | Revenue share per agreement; terms are not public, ask each portal | You publish on their portal. They own the audience and the ad stack. |
 | GameMonetize | own site, their SDK | Stated 45% / 45% split on their site | Easier than AdSense for game sites; check current terms before integrating |
 | GameDistribution | own site, their SDK | Stated 33% share | Similar; check current terms |

@@ -142,12 +142,12 @@ support for WebRTC data channels).
 |---|---|
 | Profiles, scores, runs, leaderboards | **PostgreSQL** |
 | Access from Node | `pg` + SQL migrations (`node-pg-migrate`) or Drizzle ORM if typed queries pay off at M4 |
-| Cache / presence / room routing across processes | **Redis** — only when a second server process exists |
+| Cache / presence / room routing across processes | **Redis**, used only when a second server process exists |
 | Asset hosting | Static host (see §7). Large assets later on R2/B2 if needed |
 
 Postgres is enough for every table in `ARCHITECTURE.md` §6. Scores are append-only rows plus a
 materialised best-score view; a leaderboard is one indexed query. Estimated rows at 10,000 DAU:
-about 30k runs/day, 11M rows/year — small for Postgres.
+about 30k runs/day, 11M rows/year. That is small for Postgres.
 
 Redis is **not** in the MVP. Add it at the point where the matchmaker must see rooms on more
 than one process.

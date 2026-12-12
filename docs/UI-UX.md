@@ -1,4 +1,4 @@
-# UI and UX — screens, layout, design system
+# UI and UX: screens, layout, design system
 
 The interface is DOM and CSS above one canvas. No UI framework (`RESEARCH.md` §4). Screens are
 plain sections swapped by one router. Reasons: small download, no second state system, and text
@@ -68,9 +68,9 @@ boot ─► menu ─┬─► play ─► results ─┬─► play (rematch)
 
 | Screen | Purpose | Primary action |
 |---|---|---|
-| `boot` | load engine, check WebGL2, show progress | — |
+| `boot` | load engine, check WebGL2, show progress | none |
 | `menu` | title, Play, mode row, daily card, best score | **Play** |
-| `play` | canvas plus HUD | — |
+| `play` | canvas plus HUD | none |
 | `results` | score, breakdown, XP, rank | **Play again** |
 | `leaderboard` | top 100 weekly, own rank | **Play** |
 | `profile` | level, XP, achievements, bests | **Play** |
@@ -145,7 +145,7 @@ Rules:
 │                 3 920                        │
 │            new best  ▲ +540                  │
 │                                              │
-│   fell at 312 m — gap after the hammer       │
+│   fell at 312 m: gap after the hammer        │
 │   312 m · 0:58 · tier 2                      │
 │                                              │
 │   distance      3 000  ████████████          │

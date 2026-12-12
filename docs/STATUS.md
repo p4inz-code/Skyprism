@@ -1,4 +1,4 @@
-# Status — where this project stopped
+# Status: where this project stopped
 
 Last update: 12 December 2026.
 

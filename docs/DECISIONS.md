@@ -126,7 +126,7 @@ precision segment. An unannounced physics change reads as an unfair death.
 accepts distance within max(2 m, 0.5%) and score within max(50, 2%). A bit-exact claim would be
 false. The server score is always the published score.
 
-### D-15 Game title: Skyprism — accepted
+### D-15 Game title: Skyprism (accepted)
 
 `NAMING.md` §2. The owner chose **Skyprism** on 12 December 2026. On that date no shipped game,
 app or product with that name was found, `p4inz-code/skyprism` was a 404, and the unscoped npm name
@@ -139,7 +139,7 @@ the next name and `Ledgebreak` the one after it.
 The internal code stays `PVL` in file names, storage keys (`pv.profile.v1`) and the input log
 magic (`PVL1`). This keeps a later rename away from player data.
 
-### D-16 Code licence GPL-3.0 — proposed
+### D-16 Code licence GPL-3.0 (proposed)
 
 `README.md`, `MONETIZATION.md` §6. GPL-3.0 requires that players can get the source, which a
 public repo already gives. It does not restrict monetisation. Risk: some portals and publishers
@@ -153,14 +153,14 @@ then.
 provider is chosen at M5 by the decision path, not now, because approval for a games-only site is
 uncertain. Rewarded ads never give score, revive or leaderboard access.
 
-### D-18 Age positioning and privacy — open
+### D-18 Age positioning and privacy (open)
 
 `SECURITY.md` §6, `GDD.md` §13.5. If the game targets a family audience, ads must be
 contextual-only and the consent path needs a child route. This changes the ad SDK, the privacy
 page and possibly the store rating. It does not change the game. Needs the owner's answer before
 M5.
 
-### D-19 Launch region — open
+### D-19 Launch region (open)
 
 `GDD.md` §13.4, `MONETIZATION.md` §5. India-first (Mumbai region) has 6× the egress price at
 $0.12/GB versus $0.02/GB. Global from day one spreads latency and cost. Needs the owner's answer

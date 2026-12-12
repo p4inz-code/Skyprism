@@ -1,4 +1,4 @@
-# Gameplay — movement, rules, scoring detail
+# Gameplay: movement, rules, scoring detail
 
 Companion to `GDD.md`. The GDD says *what* the game is. This document says *how it behaves*,
 with numbers a programmer can implement and a tester can check.
@@ -118,9 +118,9 @@ into geometry.
 A tester crosses 100 m of flat course, then a 3 m gap, then a 1.2 m slide bar, with no
 obstacles. Ask three questions:
 
-1. "Did the jump feel too floaty, too heavy, or right?" — 2 of 3 must say right or close.
-2. "Could you predict where you would land?" — yes for all testers.
-3. "Start another run without being asked?" — the GDD target is 60% of testers.
+1. "Did the jump feel too floaty, too heavy, or right?" Target: 2 of 3 say right or close.
+2. "Could you predict where you would land?" Target: yes for all testers.
+3. "Start another run without being asked?" Target: 60% of testers, per the GDD.
 
 If air time feels wrong, change gravity and jump velocity together so that air time and reach
 stay at the values above. Do not change reach to fix feel.

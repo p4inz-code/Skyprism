@@ -1,4 +1,4 @@
-# Naming — title shortlist and checks
+# Naming: title shortlist and checks
 
 Checks done on **12 December 2026**. A web and registry search cannot prove that a name is
 legally free. It can only show known conflicts. Treat this document as a filter, not a clearance.
@@ -13,7 +13,7 @@ legally free. It can only show known conflicts. Treat this document as a filter,
 | npm package name free, or acceptable to scope | The repo is public; a package name may follow |
 | Not a shipped game, not a live trademark in class 9 or 41 | Avoids a rename after launch |
 | Says "run, height, risk" without saying "runner" | "Runner" is a crowded, forgettable word |
-| Works in the subtitle form: `<Title> — endless obstacle survival` | Store and menu copy |
+| Works in the subtitle form: `<Title>: endless obstacle survival` | Store and menu copy |
 
 ## 2. Results
 
@@ -73,7 +73,7 @@ search costs far less than a rename.
 
 | Where | Format |
 |---|---|
-| Browser title | `Skyprism — endless obstacle survival` |
+| Browser title | `Skyprism: endless obstacle survival` |
 | Menu | `Skyprism` large, subtitle under it in `--text-dim` |
 | Repo description | `Endless 3D obstacle survival for the browser. Run, jump and slide across floating ruins. TypeScript, Three.js, Rapier.` |
 | Store or portal blurb | one sentence, no adjectives like "revolutionary" |

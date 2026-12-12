@@ -1,4 +1,4 @@
-# Performance — budgets, quality tiers, device tests
+# Performance: budgets, quality tiers, device tests
 
 Mobile browser 3D is the largest technical risk in this project (`GDD.md` §2.4). This document
 sets budgets that are measured, not assumed, and a degradation ladder for devices that miss them.
@@ -28,7 +28,7 @@ fit the 33 ms budget.
 | Textures | 256 px | 512 px | 1024 px | 4 total |
 | Shadow map | off | off | 1024, desktop only | 1 |
 | Lights | 1 dir | 1 dir | 1 dir + ambient | 2 |
-| Post-processing | none | none | none | — |
+| Post-processing | none | none | none | none |
 | JS heap | ≤ 90 MB | ≤ 140 MB | ≤ 200 MB | 300 MB |
 | GPU memory | ≤ 60 MB | ≤ 120 MB | ≤ 200 MB | 256 MB |
 | Live segments | 3 | 3 | 4 | 5 |
