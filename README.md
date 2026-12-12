@@ -1,7 +1,7 @@
 <h1 align="center">Skyprism</h1>
 <p align="center"><b>Run the ruins. Mind the gap.</b><br>A free, open-source, third-person endless survival game for the browser.</p>
 
-<p align="center"><sub>In plan. One 10-day sprint to the first public test build. There is nothing to play yet.</sub></p>
+<p align="center"><sub>Sprint 1, day 1. A scene and a fixed step run locally. There is nothing to play yet.</sub></p>
 
 <p align="center">
   <a href="docs/ROADMAP.md"><b>The sprint plan</b></a> &nbsp;|&nbsp;
@@ -13,9 +13,10 @@
 
 <p align="center"><img src="assets/readme/divider.svg" width="70%" alt=""></p>
 
-**There is no build yet.** This repository holds the plan for a game, not the game. The sprint starts
-on day 1 with an empty Three.js scene and ends with a public test build on the web. Every claim on
-this page is a plan or a number checked by hand, and it says so.
+**There is no playable build yet.** Day 1 of the sprint gives an empty Three.js scene, the fixed
+60 Hz step and a design preview. Movement arrives on day 2. The public test build is the last day of
+the sprint, and it goes online only after the build passes locally (`docs/DECISIONS.md` D-30). Every
+claim on this page is either a plan or a number checked by hand, and it says so.
 
 Skyprism is a third-person endless survival game that runs in a browser tab. A climber runs across
 floating ruins that never repeat. You jump the gaps, slide under swinging weights and pick up shards,
@@ -47,8 +48,8 @@ The maths, the movement values and the fairness rules are in `docs/GAMEPLAY.md` 
 | --- | --- |
 | Plan | Done, and audited. 12 findings, all fixed |
 | Sprint | 10 working days, one developer, 12 acceptance tests |
-| Code | None. The first commit with code is day 1 |
-| Build | None. The test build is the last day of the sprint |
+| Code | Day 1: workspace, scene, fixed step, design preview. No movement yet |
+| Build | `npm run build` passes locally. No public URL yet (D-30) |
 | Licence | GPL-3.0 with additional terms |
 | Name | Skyprism. The trademark check is still to do |
 
@@ -62,12 +63,14 @@ in `docs/ROADMAP.md`.
 
 ## Run it locally
 
-Nothing runs yet. From day 1 the commands will be:
+The scene runs on a local machine. Node 22.18 or newer.
 
 ```bash
 npm install
-npm run dev     # client on 127.0.0.1
-npm test        # movement, generator and score checks
+npm run dev      # client on 127.0.0.1:5173, add ?debug for step and frame counts
+npm test         # fixed step checks, 7 tests
+npm run build    # static build in apps/client/dist
+npm run demo     # design preview on 127.0.0.1:5174
 ```
 
 The sprint ships no server, so there is no `npm run dev:server` until Sprint 2.

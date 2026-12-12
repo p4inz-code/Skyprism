@@ -1,0 +1,25 @@
+{
+  "name": "skyprism",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Skyprism: endless 3D obstacle survival for the browser.",
+  "workspaces": [
+    "apps/client",
+    "packages/sim"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @skyprism/client",
+    "build": "npm run build --workspace @skyprism/client",
+    "preview": "npm run preview --workspace @skyprism/client",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "node --test packages/sim/test/*.test.ts",
+    "demo": "node scripts/serve-demo.mjs"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5"
+  }
+}

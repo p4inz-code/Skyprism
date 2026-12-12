@@ -1,0 +1,13 @@
+{
+  "name": "@skyprism/sim",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Movement, collision and score. No DOM, no network.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

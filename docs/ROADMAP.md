@@ -17,7 +17,8 @@ Done means 10 testers did that without help, and the feedback says the movement 
 
 ## 2. What "ready for testing" means
 
-All of these pass on the last day, on the real URL:
+All of these pass on the last day, on the built files served locally first, then on the URL after it
+ships (D-30):
 
 | # | Test | Target |
 |---|---|---|
@@ -55,7 +56,8 @@ Test 8 and 9 use the questions in `GAMEPLAY.md` §3.5.
 - Two quality levels (low and high) picked at load. No settings maze.
 - 4 sounds: jump, land, shard, death. Mute switch. No music.
 - Seed code on the pause and results screens.
-- Static deploy to Cloudflare Pages on every push to `main`.
+- Local build on `127.0.0.1` from day 1. A static deploy to Cloudflare Pages only after the local
+  stability pass and the owner's word (D-30).
 - Feedback link, tester guide, known-issues list.
 
 ### Out: later sprints
@@ -80,11 +82,12 @@ path. The sprint has one mode: a run. If testers ask for practice, that is a Spr
 
 ## 4. Day plan
 
-Ten working days. Each day ends with a build on the URL that a person can open.
+Ten working days. Each day ends with a build that runs on the owner's machine. No public URL until
+the last day, and only after the local pass is clean (D-30).
 
 | Day | Work | Exit check |
 |---|---|---|
-| 1 | Workspace, Vite + TS, Three.js scene, fixed step, camera, flat platform, Pages deploy from `main`; menu, HUD and results preview in `demo/` | URL opens on a phone; 60 FPS desktop; owner approves the preview |
+| 1 | Workspace, Vite + TS, Three.js scene, fixed step, camera, flat platform; menu, HUD and results preview in `demo/` | Build runs on `127.0.0.1`; 60 steps per second; owner approves the preview |
 | 2 | Movement: run, strafe, jump, coyote, buffer, jump cut, slide, kill plane; `sim` unit tests | Jump test 5.00 m ± 0.05 m; three gaps crossed by hand |
 | 3 | Segment geometry builders, pooling, 3 segments, streaming window | 3 segments play in order; draw calls under 30 |
 | 4 | RNG, generator, tier plan, fairness rules, repair, greedy bot | Same seed gives the same JSON; 1,000 seeds pass |
@@ -93,14 +96,14 @@ Ten working days. Each day ends with a build on the URL that a person can open.
 | 7 | Tutorial, touch controls, portrait layout, mobile pass | Phone: first run without help; 30 FPS p95 |
 | 8 | 4 sounds, pause, seed code, quality pick, mute, reduced motion | Full loop with sound; pause freezes the run |
 | 9 | Test matrix, bench run, bug fixes, 3-person dry run | No P0 or P1 bug; budgets measured |
-| 10 | Freeze, deploy, tester guide, feedback form, known issues | 10 testers can start; link is public |
+| 10 | Freeze, local stability pass, then deploy, tester guide, feedback form, known issues | 10 testers can start; the owner has seen the local pass and the link is public |
 
 Days 1–2 are the go/no-go point. Do not build content on a movement system that testers cannot
 predict.
 
 ### Order of work
 
-1. Deploy the empty shell on day 1. A build that is not online is not tested.
+1. Run the empty shell on day 1. Deploy only after the local pass is clean (D-30).
 2. Sim and rules before renderer details.
 3. Data before UI.
 4. UI last, because it changes fastest.
@@ -118,7 +121,7 @@ Cut from the top. Stop cutting at the line.
 6. Tutorial prompts; keep one static hint card on the first run.
 
 **Never cut:** jump feel, fairness rules, touch controls, score and results, Play again,
-the public URL, the feedback form.
+the public URL (after the local pass), the feedback form.
 
 If the cut list is not enough, the sprint failed on day 2, not on day 10. Say so, and spend the
 remaining days on movement, not on content.

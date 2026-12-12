@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d1117" />
+    <title>Skyprism</title>
+    <meta name="description" content="Endless 3D obstacle survival for the browser. Run, jump and slide across floating ruins." />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <canvas id="scene" aria-hidden="true"></canvas>
+
+    <p id="fallback" hidden>
+      This game needs WebGL2. Try a current version of Chrome, Firefox, Safari or Edge.
+    </p>
+
+    <p id="build-tag">0.1.0 · day 1 · no controls yet</p>
+
+    <pre id="stats" hidden></pre>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

@@ -2,8 +2,15 @@
 
 Last update: 12 December 2026.
 
-**State: plan complete and audited. Sprint 1 is ready to execute. No game code exists.**
-The repository is public at <https://github.com/p4inz-code/Skyprism> and holds documents only.
+**State: Sprint 1, day 1 done. Workspace, scene, fixed step and design preview exist. No movement.**
+The repository is public at <https://github.com/p4inz-code/Skyprism>. No public game URL exists, by
+D-30.
+
+## Day log
+
+| Day | Done | Check |
+|---|---|---|
+| 1 | npm workspace (`apps/client`, `packages/sim`), Vite + TS, Three.js scene, fixed 60 Hz step, design preview in `demo/` | `typecheck`, 7 tests and `build` pass. Preview waits for owner approval |
 
 ## Documents
 

@@ -18,6 +18,26 @@ to install.
   notices, known issues, skill list, funding file, README in the same house layout.
 - `docs/REPO_STANDARD.md` records what the three repos share and what waits for the first build.
 
+## Sprint 1, day 1
+
+### Added
+
+- npm workspace: `apps/client` and `packages/sim`.
+- Vite, TypeScript and Three.js client. One flat platform, one player stand-in, ruins for depth and
+  a distance fog.
+- The fixed 60 Hz step in `packages/sim/src/step.ts`, with the stall clamp and the render alpha, and
+  7 unit tests.
+- `demo/`: a static preview of the menu, the run HUD and the results screen, for owner approval
+  before any UI code is written.
+- `D-30`: no public URL until the local build is proved stable.
+
+### Verified
+
+- `npm run typecheck`, `npm test` (7 tests) and `npm run build` pass locally.
+- The build is 536 kB of JavaScript, 133 kB gzip, before any compression tuning.
+
 ### Notes
 
-- Nothing here was tested in a running game, because no game code exists.
+- No movement, input, score or sound yet. The scene is empty on purpose.
+- Nothing here was seen in a real browser by the author of this entry, apart from the local servers
+  started on day 1.

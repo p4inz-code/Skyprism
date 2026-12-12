@@ -39,6 +39,7 @@ Date of all rows below: 12 December 2026, unless stated.
 | D-27 | No name or domain purchase before the registry check | accepted |
 | D-28 | One 10-day sprint to a public test build | accepted |
 | D-29 | Revive returns to the last checkpoint passed | accepted |
+| D-30 | No public URL until the local build is proved stable | accepted |
 
 ## 2. Details
 
@@ -239,6 +240,23 @@ forward past a section they did not clear.
 
 The revive costs 25% of the score at that moment. It never costs money, and it is not for sale.
 This clarifies D-11. One revive per ranked run stays.
+
+### D-30 No public URL until the local build is proved stable
+
+Owner's word, 12 December 2026: "no live link until the final stable is proved locally".
+
+A build goes to a public URL only after it passes the local pass on the owner's machine: no console
+error, the full loop played, the frame budget measured in the local build. Until then every day ends
+with a build that runs on `127.0.0.1`, not with a link.
+
+Reason: a public link that breaks costs trust and testers. A local build can be thrown away.
+
+Cost: outside testers cannot start before day 10, so the first real feedback comes late in the
+sprint. The 3-person dry run on day 9 is local, and it carries the risk that the sprint used to
+spread across ten days of a public URL.
+
+Reversal: the owner says a preview URL may go up earlier. Then the URL is marked "preview, may
+break" in the tester guide, and it is never called stable.
 
 ## 3. How to add a decision
 
